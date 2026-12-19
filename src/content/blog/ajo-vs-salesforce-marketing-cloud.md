@@ -18,6 +18,8 @@ faqs:
 
 Choose Adobe Journey Optimizer when Adobe Experience Platform profiles, audiences, and real-time experience data are intended to anchor journey decisions. Choose Salesforce Marketing Cloud when Salesforce CRM, service, and sales operations are the primary customer context. For a global organization, the better platform is the one that can enforce shared governance while supporting legitimate regional differences without duplicating the entire operating model.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 Do not select either product from a channel checklist alone. Identity, consent, data movement, ownership, localization, and production operations determine whether the journeys will work.
 
 ## Compare the system of customer context

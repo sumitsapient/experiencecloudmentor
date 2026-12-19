@@ -1,10 +1,10 @@
 ---
-title: "AEM Developer Certification: Exam Guide and Study Plan"
+title: "AEM Developer Certification (2026): Exam Guide & Study Plan"
 slug: "aem-sites-developer-certification-guide"
-description: "Prepare for the Adobe AEM Developer certification with a seven-week study plan covering Sling, HTL, components, Dispatcher, workflows, and Cloud Service."
+description: "Prepare for the Adobe AEM Sites Developer certification with exam topics, a seven-week study plan, and the mistakes that cost candidates the most points."
 author: "Sumit Yadav"
 publishDate: 2026-09-22
-modifiedDate: 2026-10-01
+modifiedDate: 2026-12-19
 tags: ["AEM"]
 featured: false
 ogImage: "/blog/aem-certification-og.png"
@@ -19,6 +19,8 @@ faqs:
 ---
 
 **The AEM Developer certification tests whether you can apply AEM concepts in realistic development scenarios, not just recall product facts.** A strong preparation plan combines the official exam guide with hands-on practice in Sling, HTL, components, Dispatcher, workflows, and AEM as a Cloud Service.
+
+*Not sure which Adobe exam fits you? Use the [Adobe certification path finder](/certifications/) to match a credential to your role and experience.*
 
 Students who read every AEM documentation page can still fail on their first attempt. It is rarely a knowledge problem; it is usually a preparation-strategy problem.
 
@@ -56,6 +58,6 @@ The core domains map closely to how AEM projects are actually structured in prac
 
 ## Where to start
 
-Our [AEM Developer & Architect course](/courses/aem-developer) is structured around exactly this exam's real-world domains — content architecture, component development, Dispatcher, and cloud-native delivery — with hands-on project work at every stage, not just slide decks.
+Our [AEM Developer & Architect course](/courses/aem-developer/) is structured around exactly this exam's real-world domains — content architecture, component development, Dispatcher, and cloud-native delivery — with hands-on project work at every stage, not just slide decks.
 
-Preparing for the exam and want a second opinion on your study plan? [Reach out](/contact) — happy to help you find the gaps before the exam does.
+Preparing for the exam and want a second opinion on your study plan? [Reach out](/contact/) — happy to help you find the gaps before the exam does.

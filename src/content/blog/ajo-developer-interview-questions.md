@@ -17,6 +17,8 @@ faqs:
 
 AJO developer interviews test whether you can design a journey that behaves safely when data is late, identities are incomplete, customers re-enter, content is missing, or a channel fails. Strong answers connect AEP data to journey decisions and include validation, monitoring, and recovery.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 Use the questions below to practice reasoning. Do not present studied scenarios as personal implementation experience; state what you built, supported, observed, or learned.
 
 ## Platform and data foundation

@@ -50,7 +50,7 @@ Writing a query result does not place it in Real-Time Customer Profile. If the o
 
 This distinction matters because not every derived result belongs in Profile. Large analytical aggregates, operational audit tables, and temporary quality outputs may be useful in the Data Lake but wasteful or inappropriate as profile attributes. Decide the consumer first, then design the output schema.
 
-If identity behavior is central to the use case, review the [shared-device identity stitching example](/blog/identity-stitching-shared-devices-aep) before enabling a derived dataset. An aggregate grouped by the wrong identifier can attach one person's behavior to another profile.
+If identity behavior is central to the use case, review the [shared-device identity stitching example](/blog/identity-stitching-shared-devices-aep/) before enabling a derived dataset. An aggregate grouped by the wrong identifier can attach one person's behavior to another profile.
 
 ## Design a reliable scheduled query
 

@@ -2,6 +2,8 @@
 title: "Adobe Journey Optimizer (AJO) Training"
 slug: "ajo"
 tagline: "Design and orchestrate real-time, cross-channel customer journeys on Adobe Experience Platform (AEP)."
+seoTitle: "Adobe Journey Optimizer (AJO) Training Course"
+seoDescription: "Live Adobe Journey Optimizer training: journeys, events, entry rules, email and push, offer decisioning, and reporting. 1:1 or small batch, worldwide."
 category: "AJO"
 level: "Intermediate"
 duration: "4 weeks (weekday) or ~6 weeks (weekend)"

@@ -31,7 +31,7 @@ Create or select an ExperienceEvent schema and dataset for the intended sandbox.
 
 Create separate datastreams or environment configurations for development, staging, and production. Select the relevant AEP sandbox, event schema, and services. Record the datastream ID for the Tags extension.
 
-A datastream is routing configuration, not a schema mapper. It can direct an event to Adobe Experience Platform, Analytics, Target, or other supported services, but the payload still needs correct XDM and solution-specific fields. The [Edge Network explainer](/blog/adobe-experience-platform-edge-network-explained) provides more context on this collection path.
+A datastream is routing configuration, not a schema mapper. It can direct an event to Adobe Experience Platform, Analytics, Target, or other supported services, but the payload still needs correct XDM and solution-specific fields. The [Edge Network explainer](/blog/adobe-experience-platform-edge-network-explained/) provides more context on this collection path.
 
 When a global site has regional data boundaries, route data according to approved architecture and service configuration. Do not infer that edge collection eliminates residency, consent, or contractual requirements. Coordinate datastream and sandbox ownership with regional governance teams.
 

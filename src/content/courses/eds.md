@@ -2,6 +2,8 @@
 title: "Adobe Edge Delivery Services (EDS) Training"
 slug: "eds"
 tagline: "Build blazing-fast, content-first websites with Edge Delivery Services — from fundamentals to architecture."
+seoTitle: "Adobe Edge Delivery Services (EDS) Training"
+seoDescription: "Hands-on Edge Delivery Services training: custom blocks, Docs/Sheets and Universal Editor authoring, and Core Web Vitals. Live online, worldwide."
 category: "EDS"
 level: "Beginner to Advanced"
 duration: "4 weeks (weekday) or ~6 weeks (weekend)"

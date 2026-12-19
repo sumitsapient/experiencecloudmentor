@@ -1,12 +1,15 @@
 ---
-title: "How to Build an AEM Component with Sling Models"
+title: "Sling Models in AEM: Build a Component Step by Step"
 slug: "build-aem-component-sling-models"
-description: "Build an AEM component step by step with a dialog, HTL, Sling Model, resource type, tests, policies, and common troubleshooting checks."
+description: "What Sling Models are in AEM and how to build a component with a dialog, Sling Model, and HTL, plus injection, testing, and troubleshooting tips."
 author: "Sumit Yadav"
 publishDate: 2026-09-11
+modifiedDate: 2026-12-19
 tags: ["AEM", "Sling Models", "Development"]
 featured: false
 faqs:
+  - question: "What is a Sling Model in AEM?"
+    answer: "A Sling Model is an annotation-driven Java class that adapts a Sling resource or request into a typed object. AEM components use Sling Models to read authored properties, apply defaults and logic, call OSGi services, and expose clean getters to HTL or to JSON through the Sling Model Exporter."
   - question: "Should business logic be written in HTL or a Sling Model?"
     answer: "Keep HTL focused on safe presentation. Put data adaptation, defaults, formatting decisions, and service calls in a Sling Model or service where they can be tested and reused."
   - question: "Why does a Sling Model return null in HTL?"
@@ -18,6 +21,20 @@ faqs:
 An AEM component needs a clear content contract, an authoring dialog, server-side adaptation, and accessible output. The cleanest pattern is to store author input as resource properties, adapt the component resource to a Sling Model, and render that model with HTL.
 
 This example builds a simple promotional card with a title, description, and link. Package names and paths are illustrative; place them in the corresponding modules of your AEM Maven project.
+
+## What is a Sling Model in AEM?
+
+A **Sling Model** is a plain Java class, annotated with `@Model`, that Apache Sling can create from a resource or a request. Instead of reading JCR properties directly in a script, a component adapts its resource to a model. The model exposes typed, tested getters that HTL renders.
+
+The pieces you will use most often:
+
+- `@Model(adaptables = Resource.class or SlingHttpServletRequest.class)` declares what the model is created from. Use a request adaptable only when you need request context, such as selectors or the current page.
+- `@ValueMapValue` injects an authored property, `@ChildResource` injects a child node, `@OSGiService` injects a service, and `@Self` injects the adaptable itself.
+- `@PostConstruct` runs initialization logic after injection, such as defaults, formatting, and link handling.
+- `@Exporter(name = "jackson", extensions = "json")` exposes the same model as JSON for headless and SPA use cases.
+- HTL loads the model with `data-sly-use.model="com.example.PromoCard"`.
+
+The rest of this guide builds a real component with these pieces.
 
 ## 1. Define the component
 

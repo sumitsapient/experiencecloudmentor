@@ -17,6 +17,8 @@ faqs:
 
 There is no reliable permanent table of Adobe certification prices by country. The amount a candidate pays can depend on the exam, booking country, currency, taxes, official discounts or vouchers, and the current exam delivery provider. Use Adobe’s official certification portal as the source of truth and review the final checkout amount before paying.
 
+*Not sure which Adobe exam fits you? Use the [Adobe certification path finder](/certifications/) to match a credential to your role and experience.*
+
 This guide explains how to compare the real cost without publishing precise figures that may become inaccurate or mislead candidates in a particular market.
 
 ## Start from the official exam page

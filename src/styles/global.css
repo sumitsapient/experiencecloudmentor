@@ -34,3 +34,8 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink-900);
 }
+
+/* Keep in-page anchor targets clear of the sticky header. */
+.prose :is(h2, h3) {
+  scroll-margin-top: 6rem;
+}

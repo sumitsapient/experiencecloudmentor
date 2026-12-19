@@ -17,6 +17,8 @@ faqs:
 
 The best AJO developer certification plan starts with Adobe’s current official exam guide, turns every published objective into a hands-on task, and uses original scenarios to test connected reasoning. Do not build a plan around recalled questions, unofficial weightings, or an old exam code; certification details can change.
 
+*Not sure which Adobe exam fits you? Use the [Adobe certification path finder](/certifications/) to match a credential to your role and experience.*
+
 This guide provides a durable study method without reproducing protected exam content or claiming that any example appears on the live exam.
 
 ## Verify the current credential

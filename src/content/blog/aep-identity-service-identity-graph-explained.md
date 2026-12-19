@@ -52,7 +52,7 @@ Do not mark account, booking, or order identifiers as person identities to make 
 
 Graph collapse occurs when false links pull unrelated people into one identity graph. Shared browsers are a common cause: two people can authenticate against the same ECID. Reassigned phone numbers, household emails, test accounts, and malformed source values create similar risks.
 
-Identity Graph Linking Rules let teams define namespace priorities and enforce that a unique person namespace appears only once in a graph. These controls help the identity optimization process handle conflicting links. The detailed [shared-device identity stitching example](/blog/identity-stitching-shared-devices-aep) shows why a browser identifier should not be treated as permanent proof of a person.
+Identity Graph Linking Rules let teams define namespace priorities and enforce that a unique person namespace appears only once in a graph. These controls help the identity optimization process handle conflicting links. The detailed [shared-device identity stitching example](/blog/identity-stitching-shared-devices-aep/) shows why a browser identifier should not be treated as permanent proof of a person.
 
 Monitor graph behavior before and after onboarding a source. Test known identities, inspect unexpected graph sizes, and confirm how anonymous activity behaves when users authenticate, sign out, or share devices. Identity errors propagate into audiences and activation, so prevention is cheaper than correcting an already connected ecosystem.
 

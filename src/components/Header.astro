@@ -7,6 +7,7 @@ const navItems = [
   { href: '/services/', label: 'Services' },
   { href: '/courses/', label: 'Courses' },
   { href: '/blog/', label: 'Blog' },
+  { href: '/certifications/', label: 'Certifications' },
   { href: '/faq/', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -24,7 +25,7 @@ const currentPath = Astro.url.pathname;
 
       <button
         id="nav-toggle"
-        class="inline-flex items-center justify-center rounded-md p-2 text-ink-700 md:hidden"
+        class="inline-flex items-center justify-center rounded-md p-2 text-ink-700 lg:hidden"
         aria-label="Toggle navigation"
         aria-expanded="false"
       >
@@ -33,7 +34,7 @@ const currentPath = Astro.url.pathname;
         </svg>
       </button>
 
-      <ul class="hidden items-center gap-8 md:flex">
+      <ul class="hidden items-center gap-6 lg:flex xl:gap-8">
         {navItems.map((item) => (
           <li>
             <a
@@ -50,7 +51,7 @@ const currentPath = Astro.url.pathname;
         <li>
           <a
             href="/contact/"
-            class="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
+            class="whitespace-nowrap rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
           >
             Enroll Now
           </a>
@@ -59,7 +60,7 @@ const currentPath = Astro.url.pathname;
     </div>
   </nav>
 
-  <ul id="mobile-menu" class="hidden flex-col gap-1 border-t border-ink-100 bg-white px-4 pb-4 md:hidden">
+  <ul id="mobile-menu" class="hidden flex-col gap-1 border-t border-ink-100 bg-white px-4 pb-4 lg:hidden">
     {navItems.map((item) => (
       <li>
         <a

@@ -37,7 +37,7 @@ Its primary tradeoff is freshness. Data waits for source extraction, transfer, p
 
 Streaming ingestion accepts records through supported streaming connections, Edge Network collection, SDKs, APIs, or source connectors. Data can reach datasets and eligible platform services soon after the source event.
 
-It suits web and mobile behavior, point-of-sale events, authentication changes, or other signals whose value declines quickly. The [Edge Network overview](/blog/adobe-experience-platform-edge-network-explained) explains one common route for digital collection.
+It suits web and mobile behavior, point-of-sale events, authentication changes, or other signals whose value declines quickly. The [Edge Network overview](/blog/adobe-experience-platform-edge-network-explained/) explains one common route for digital collection.
 
 Streaming shifts operational responsibility. Producers need stable schemas, retry logic where applicable, duplicate handling, monitoring, and a clear response to partial outages. A low-latency path that silently drops malformed records is not more useful than a slower, reconciled batch.
 

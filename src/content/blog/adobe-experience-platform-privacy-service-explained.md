@@ -36,6 +36,6 @@ Say a customer emails support asking for their data to be deleted under GDPR. Wi
 
 ## Where to start
 
-Privacy and governance come up constantly in real RTCDP implementations, which is why we cover identity resolution alongside privacy fundamentals in our [RTCDP course](/courses/rtcdp) — understanding how to collect and unify data means nothing if you can't also govern, protect, and delete it when required.
+Privacy and governance come up constantly in real RTCDP implementations, which is why we cover identity resolution alongside privacy fundamentals in our [RTCDP course](/courses/rtcdp/) — understanding how to collect and unify data means nothing if you can't also govern, protect, and delete it when required.
 
-Not sure how privacy requests fit into your current AEP setup? [Get in touch](/contact) and we can talk through it.
+Not sure how privacy requests fit into your current AEP setup? [Get in touch](/contact/) and we can talk through it.
