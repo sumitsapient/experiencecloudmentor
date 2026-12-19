@@ -7,6 +7,9 @@ const courses = defineCollection({
     title: z.string(),
     slug: z.string(),
     tagline: z.string(),
+    /** Optional search-result title and description; fall back to title and tagline. */
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     category: z.enum(['AEM', 'RTCDP', 'AJO', 'Adobe Target', 'EDS']),
     level: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Beginner to Advanced']),
     duration: z.string(),

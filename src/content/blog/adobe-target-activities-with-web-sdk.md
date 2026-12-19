@@ -17,6 +17,8 @@ faqs:
 
 Adobe Target activities can run through Experience Platform Web SDK when the datastream, identity, personalization request, proposition rendering, and display notifications are designed as one flow. Enabling Target in a datastream is necessary, but it does not by itself reproduce every behavior of an at.js implementation.
 
+*New to Adobe Target? Follow the [Adobe Target tutorial for beginners](/blog/adobe-target-tutorial-for-beginners/) to run your first A/B test.*
+
 Map each activity to the page or application decision point that requests it, then verify the full request and response in the browser.
 
 ## Configure the Edge path first

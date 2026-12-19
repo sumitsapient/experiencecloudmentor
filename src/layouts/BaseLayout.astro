@@ -33,7 +33,12 @@ const {
 
 const siteName = 'ExperienceCloudMentor';
 const fullTitle = type === 'article' ? title : `${title} | ${siteName}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Always canonicalize to the trailing-slash URL so /page and /page/ don't split ranking signals.
+const canonicalPath =
+  Astro.url.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(Astro.url.pathname)
+    ? Astro.url.pathname
+    : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(canonicalPath, Astro.site);
 const ogImageURL = new URL(image ?? '/og-default.png', Astro.site);
 
 const organizationSchema = {

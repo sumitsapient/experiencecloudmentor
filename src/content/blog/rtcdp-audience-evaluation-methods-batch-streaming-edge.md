@@ -39,7 +39,7 @@ Streaming qualification also depends on the event reaching AEP, mapping to the c
 
 Edge evaluation supports immediate qualification at the Edge Network, close to web and mobile interactions. It is appropriate for eligible same-session personalization, where the current event or readily available edge profile data should affect the next decision.
 
-For example, a visitor who views a category several times in the current experience might qualify for a relevant content treatment. The decision can occur without waiting for a central batch cycle. The [AEP Edge Network explainer](/blog/adobe-experience-platform-edge-network-explained) describes the collection and routing layer behind these interactions.
+For example, a visitor who views a category several times in the current experience might qualify for a relevant content treatment. The decision can occur without waiting for a central batch cycle. The [AEP Edge Network explainer](/blog/adobe-experience-platform-edge-network-explained/) describes the collection and routing layer behind these interactions.
 
 Edge audiences have the strictest rule constraints because decisions must be made quickly with data available at the edge. They are not a shortcut for every profile use case. If qualification needs months of transaction history or an attribute that is not available in the edge profile, calculate it upstream or use another evaluation method.
 

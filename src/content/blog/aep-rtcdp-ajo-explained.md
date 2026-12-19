@@ -10,6 +10,8 @@ featured: true
 
 If you've ever heard the terms AEP, RTCDP, AJO, and CJA thrown around in the same conversation and felt a little lost about how they relate to each other, you're not alone. This is, hands down, the most common point of confusion we see from people reaching out for Adobe Experience Cloud training. So let's clear it up in plain language, no jargon.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 ## Think of it like a smartphone
 
 The easiest way to understand this ecosystem is to compare it to a smartphone:
@@ -48,6 +50,6 @@ Four different jobs, one connected system — each one depends on the layer belo
 
 ## Where to start
 
-If this is the first time these terms have clicked into place, you're in good company — most people learn this ecosystem the same way: hands-on, one piece at a time, rather than trying to memorize definitions. Our [RTCDP course](/courses/rtcdp) and [AJO course](/courses/ajo) cover the foundations described above and are designed to work well together.
+If this is the first time these terms have clicked into place, you're in good company — most people learn this ecosystem the same way: hands-on, one piece at a time, rather than trying to memorize definitions. Our [RTCDP course](/courses/rtcdp/) and [AJO course](/courses/ajo/) cover the foundations described above and are designed to work well together.
 
-Have questions about which one to start with? [Reach out](/contact) — happy to point you in the right direction based on where you're starting from.
+Have questions about which one to start with? [Reach out](/contact/) — happy to point you in the right direction based on where you're starting from.

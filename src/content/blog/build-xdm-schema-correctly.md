@@ -49,7 +49,7 @@ Arrays are appropriate for genuinely repeating values but complicate updates, se
 
 Mark fields as identities only when their values participate in identity resolution. Select the correct namespace and choose a primary identity that represents the record's subject at its grain. An order ID, household account, or shared email should not become a person identity for convenience.
 
-Profile enablement should follow identity review. Once both schema and dataset are enabled, records can affect identity graphs, merged profiles, and audiences. The [Identity Service and identity graph guide](/blog/aep-identity-service-identity-graph-explained) explains those consequences.
+Profile enablement should follow identity review. Once both schema and dataset are enabled, records can affect identity graphs, merged profiles, and audiences. The [Identity Service and identity graph guide](/blog/aep-identity-service-identity-graph-explained/) explains those consequences.
 
 ## Add governance context
 
@@ -65,4 +65,4 @@ Then test the intended consumer. If the schema supports Profile, inspect profile
 
 Document field definitions, source mappings, owners, allowed values, and change procedures. After ingestion begins, favor additive evolution. A new optional field is usually manageable; changing an existing field's type or meaning can require a new schema and migration.
 
-The [Data Distiller guide](/blog/aep-data-distiller-explained) shows how modeled datasets can be transformed after ingestion, while the [RTCDP course](/courses/rtcdp/) covers XDM in the full platform flow. For help reviewing a schema before it becomes a long-lived contract, [contact us](/contact/).
+The [Data Distiller guide](/blog/aep-data-distiller-explained/) shows how modeled datasets can be transformed after ingestion, while the [RTCDP course](/courses/rtcdp/) covers XDM in the full platform flow. For help reviewing a schema before it becomes a long-lived contract, [contact us](/contact/).

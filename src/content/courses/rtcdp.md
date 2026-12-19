@@ -2,6 +2,8 @@
 title: "Real-Time CDP (RTCDP) Training"
 slug: "rtcdp"
 tagline: "Learn to build unified customer profiles and activate real-time audiences with Adobe Experience Platform (AEP)."
+seoTitle: "Adobe Real-Time CDP (RTCDP) Training Course"
+seoDescription: "Live Adobe Real-Time CDP training: XDM schemas, identity, unified profiles, merge policies, audiences, and destinations. 1:1 or small batch, worldwide."
 category: "RTCDP"
 level: "Intermediate"
 duration: "4 weeks (weekday) or ~6 weeks (weekend)"

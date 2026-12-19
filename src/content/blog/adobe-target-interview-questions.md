@@ -17,6 +17,8 @@ faqs:
 
 Adobe Target interviews usually test whether you can deliver an experiment or personalization activity without damaging page performance, customer privacy, reporting quality, or the default experience. Prepare to trace the full path: data collection, audience qualification, decision request, offer response, rendering, conversion, and analysis.
 
+*New to Adobe Target? Follow the [Adobe Target tutorial for beginners](/blog/adobe-target-tutorial-for-beginners/) to run your first A/B test.*
+
 Good answers state assumptions and verification steps. Use genuine project examples only; a precise explanation of how you would investigate an unfamiliar setup is better than invented experience.
 
 ## Activity and offer fundamentals

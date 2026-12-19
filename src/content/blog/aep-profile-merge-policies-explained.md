@@ -52,13 +52,13 @@ Audiences evaluate the profile view produced by their assigned merge policy. Two
 
 For example, an audience requiring `preferredLanguage = fr` may include a customer under a recency-based policy but exclude the same customer under a CRM-first policy. The audience rule is not inconsistent; its input view differs.
 
-Document the merge policy with every production audience. Before changing an existing policy, assess downstream audiences and activations rather than treating the change as administrative configuration. For a broader view of how Profile supports RTCDP and AJO, see [AEP, RTCDP, AJO, and CJA explained](/blog/aep-rtcdp-ajo-explained).
+Document the merge policy with every production audience. Before changing an existing policy, assess downstream audiences and activations rather than treating the change as administrative configuration. For a broader view of how Profile supports RTCDP and AJO, see [AEP, RTCDP, AJO, and CJA explained](/blog/aep-rtcdp-ajo-explained/).
 
 ## Identity quality comes first
 
 A merge policy cannot separate people incorrectly connected in an identity graph. If a shared email, device, or account ID collapses two people into one graph, the policy may faithfully merge the wrong fragments. Fix identity namespaces and graph-linking behavior before tuning attribute precedence.
 
-Likewise, a policy cannot make an account-level record person-level. Confirm the grain of each schema and primary identity. The existing [shared-device identity example](/blog/identity-stitching-shared-devices-aep) illustrates why graph design changes the fragments available to merge.
+Likewise, a policy cannot make an account-level record person-level. Confirm the grain of each schema and primary identity. The existing [shared-device identity example](/blog/identity-stitching-shared-devices-aep/) illustrates why graph design changes the fragments available to merge.
 
 ## Design for regional and global programs
 

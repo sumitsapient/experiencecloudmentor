@@ -20,6 +20,8 @@ faqs:
 
 **Adobe Experience Platform (AEP) supplies unified customer profiles and real-time events; Adobe Journey Optimizer (AJO) uses those profiles and signals to decide and coordinate the next customer interaction.** Together they shift marketing from fixed campaign schedules toward journeys that respond to current behavior.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 Traditional marketing often looks like this: collect data, build an audience, create a campaign, schedule it, send it, analyze it. By the time the customer receives the message, their intent may have already changed.
 
 ## Think of it as the difference between a mailing list and a conversation

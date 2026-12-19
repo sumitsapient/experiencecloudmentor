@@ -17,6 +17,8 @@ faqs:
 
 An AJO entry rule should describe one business moment for one resolvable identity, while re-entry should describe when repeating that moment is genuinely useful. Leaving either decision implicit is how duplicate events become duplicate messages and long-running journeys block customers from valid future experiences.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 Choose the journey type, entry event, identity, re-entry policy, and exit behavior together. They form one control system.
 
 ## Match the entry type to the business trigger

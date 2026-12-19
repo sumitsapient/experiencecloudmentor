@@ -39,7 +39,7 @@ Add the Adobe Experience Platform service when events should enter AEP. Select t
 
 Check that the dataset's schema matches the payload schema. Also verify whether the dataset should be enabled for Profile. Profile enablement is an architecture decision with identity and volume consequences, not a default checkbox for all collected data.
 
-The [AEP Identity Service explainer](/blog/aep-identity-service-identity-graph-explained) is useful before profile-enabling events that carry several identifiers.
+The [AEP Identity Service explainer](/blog/aep-identity-service-identity-graph-explained/) is useful before profile-enabling events that carry several identifiers.
 
 ## 4. Add other services deliberately
 
@@ -69,4 +69,4 @@ If Analytics or personalization is enabled, validate those destinations separate
 
 For international deployments, standardize naming, event semantics, and environment separation while allowing genuine regional controls. Consent defaults, approved services, datasets, and routing may differ because of legal, contractual, or residency requirements. Document those differences rather than cloning configurations with no ownership model.
 
-The [Edge Network overview](/blog/adobe-experience-platform-edge-network-explained) explains where datastreams sit in the wider architecture, and the [RTCDP course](/courses/rtcdp/) follows the data into Profile and audiences. For a review of datastream routing or environment design, [contact us](/contact/).
+The [Edge Network overview](/blog/adobe-experience-platform-edge-network-explained/) explains where datastreams sit in the wider architecture, and the [RTCDP course](/courses/rtcdp/) follows the data into Profile and audiences. For a review of datastream routing or environment design, [contact us](/contact/).

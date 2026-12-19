@@ -49,7 +49,7 @@ Binary assets are also handled using cloud storage patterns designed to avoid ro
 
 Dispatcher still has two jobs: cache eligible responses and reject requests that the public tier should not accept. The CDN adds edge caching, TLS handling, and traffic protection in front of it. These are complementary layers, not alternatives.
 
-Treat cache behavior as part of application design. Define which URLs are public, which query parameters affect a response, which headers are safe to cache, and how page publication invalidates stale content. A broad rule that disables caching for convenience usually becomes a production performance problem. A broad allow rule can become a security problem. Our [AEM Dispatcher configuration guide](/blog/aem-dispatcher-configuration-caching-invalidation) covers these decisions in detail.
+Treat cache behavior as part of application design. Define which URLs are public, which query parameters affect a response, which headers are safe to cache, and how page publication invalidates stale content. A broad rule that disables caching for convenience usually becomes a production performance problem. A broad allow rule can become a security problem. Our [AEM Dispatcher configuration guide](/blog/aem-dispatcher-configuration-caching-invalidation/) covers these decisions in detail.
 
 ## Deployments and continuous updates
 
@@ -74,6 +74,6 @@ The architecture also changes capacity planning. Teams still need performance te
 
 AEM as a Cloud Service is the normal choice for organizations that need AEM's structured authoring, DAM integration, governance, and extensibility without operating the underlying platform. It is especially relevant to multi-team and multi-region programs that need consistent deployment controls.
 
-It is not the only Adobe delivery model. A performance-led website with document-based authoring may be better suited to Edge Delivery Services. Read [AEM vs Edge Delivery Services](/blog/aem-vs-edge-delivery-services) before treating that as a purely technical choice.
+It is not the only Adobe delivery model. A performance-led website with document-based authoring may be better suited to Edge Delivery Services. Read [AEM vs Edge Delivery Services](/blog/aem-vs-edge-delivery-services/) before treating that as a purely technical choice.
 
 To build the underlying skills, see the [AEM Developer and Architect course](/courses/aem-developer/). For help evaluating an architecture or migration, [contact us](/contact/).

@@ -40,6 +40,6 @@ AEP is steadily becoming less about simply collecting and activating customer da
 
 ## Where to start
 
-We fold release-driven changes like these into the governance and activation modules of our [RTCDP course](/courses/rtcdp), so you're learning the platform as it's actually used today, not a static snapshot of it.
+We fold release-driven changes like these into the governance and activation modules of our [RTCDP course](/courses/rtcdp/), so you're learning the platform as it's actually used today, not a static snapshot of it.
 
-Want to know how a specific update affects an implementation you're working on? [Get in touch](/contact) and we'll dig into it together.
+Want to know how a specific update affects an implementation you're working on? [Get in touch](/contact/) and we'll dig into it together.

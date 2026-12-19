@@ -40,6 +40,6 @@ Across all five markets, the same handful of things consistently correlate with 
 
 ## Where to start
 
-If you're building toward the senior end of any of these ranges, our [AEM Developer & Architect course](/courses/aem-developer) covers the full path from fundamentals to cloud-native architecture — the exact skills that show up in every market above.
+If you're building toward the senior end of any of these ranges, our [AEM Developer & Architect course](/courses/aem-developer/) covers the full path from fundamentals to cloud-native architecture — the exact skills that show up in every market above.
 
-Want a more specific read on your market and experience level? [Reach out](/contact) — happy to share what we're seeing from real conversations with students and clients.
+Want a more specific read on your market and experience level? [Reach out](/contact/) — happy to share what we're seeing from real conversations with students and clients.

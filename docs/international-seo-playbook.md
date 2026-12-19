@@ -86,3 +86,46 @@ Track outcomes by country and page:
 - Referring domains from relevant technical sites.
 - Course and consulting enquiries by country.
 - Mobile versus desktop position and conversion rate.
+
+## Change log
+
+### 2026-12-19 — GSC review (Sep 17 – Dec 17, 2026)
+
+Baseline: 140 clicks, 17,615 impressions, 0.79% CTR. Desktop average position 16.2; mobile 22.9. United States: 9,037 impressions at 0.43% CTR (position 20.5). India: 2,527 impressions at 2.69% CTR. Daily impressions grew from roughly 100–150 in early October to 200–400 in December.
+
+| Page | Query target (GSC data) | Change | Expected result |
+| --- | --- | --- | --- |
+| /blog/ajo-vs-adobe-campaign/ | "adobe journey optimizer", "what is AJO", "AJO pricing" (2,787 impr, 0.18% CTR, pos 18.4) | Title → "Adobe Journey Optimizer vs Adobe Campaign: Which to Use?"; short "What is AJO" section linking to the new AJO pillar; 3 FAQs. Generic "what is AJO" intent moved to /blog/adobe-journey-optimizer-guide/ to avoid cannibalization | CTR > 1% for comparison queries |
+| /blog/adobe-experience-platform-edge-network-explained/ | "experience platform edge network" (434 impr, pos 9.4, 0 clicks); latency; ECID across browsers | New title/description; latency and ECID/FPID sections; 2 FAQs | First clicks on head term; top 8 |
+| /blog/build-aem-component-sling-models/ | "sling model(s) in aem", "aem sling models" (~700 impr, pos 36–43) | Title → "Sling Models in AEM: …"; "What is a Sling Model" section; FAQ | Position < 20 |
+| /blog/aem-vs-edge-delivery-services/ | "edge delivery versus traditional website publishing" (288 impr, pos 10.5); "when to use EDS with AEM sites" (pos 31.9) | New title; publishing-path section; decision heading renamed to match query; FAQ | Top 10 for both |
+| /blog/aem-sites-vs-contentful-vs-sitecore/ | "aem sites vs traditional enterprise cms" (EN/DE/FR ~310 impr), "sitecore vs aem" | New title/description; "AEM vs traditional enterprise CMS" section; FAQ | Position < 20 |
+| /blog/aem-sites-developer-certification-guide/ | "aem developer certification" (101 impr, pos 12.2) | Title/description refresh | Top 10 |
+| /blog/adobe-target-vs-optimizely-vs-vwo/ | "optimizely vs adobe target" (542 impr, pos 9.2, 0 clicks) | Title/description refresh | CTR > 1% |
+| /blog/aep-profile-not-appearing-after-ingestion/ | "which two options are required to enable ingested data for unified profile" (~250 impr, pos 26–32) | Direct bolded answer; FAQ; description | Top 10 / featured answer |
+| /courses/adobe-target/, /ajo/, /eds/, /rtcdp/ | "adobe target training/tutorial", AJO/EDS/RTCDP training | New `seoTitle`/`seoDescription` course fields | Higher CTR on course pages |
+
+Technical: canonical URLs now always end in `/`, and 28 internal Markdown links were changed to trailing-slash URLs. GSC showed split URLs (for example `/courses/rtcdp` and `/courses/rtcdp/`).
+
+Next review: 2027-01-02. Compare the 14 days after deployment with the 14 days before. Do not re-edit these titles before then.
+
+### 2026-12-19 (second pass) — content gaps and site upgrades
+
+Query clusters from the same export that had no page built for them:
+
+| New page | Query cluster (3-month GSC) | Notes |
+| --- | --- | --- |
+| /blog/adobe-journey-optimizer-guide/ | ~50 AJO question queries (850 impr, pos ~7, 0 clicks) plus generic AJO terms (900 impr, pos ~31) | Owns "what is AJO". The AJO vs Campaign post was retitled to comparison intent to avoid cannibalization. 6 AJO posts link to it. |
+| /blog/what-is-adobe-edge-delivery-services/ | ~50 EDS queries (1,120 impr, pos ~24, 4 clicks) | Beginner entry point. The EDS architecture and AEM vs EDS posts link to it. |
+| /blog/adobe-target-tutorial-for-beginners/ | Target training/tutorial queries (~620 impr, 0 clicks) | 4 Target posts link to it. |
+| /certifications/ | AEM/Target/RTCDP/AJO/Experience Cloud certification queries (~740 impr, pos ~25) | Hub with an interactive path finder. Linked from the header, footer, and 4 certification posts. |
+
+Site-wide:
+- An "On this page" table of contents appears on posts with 4+ H2s.
+- The sitemap has `<lastmod>` for all blog posts, taken from `modifiedDate` or `publishDate`.
+- Course pages have a "Free {product} guides" section with 6 internal links each.
+- The header nav now collapses below the `lg` breakpoint so the new Certifications link fits.
+
+What to watch on 2027-01-02:
+- Impressions and position for "adobe journey optimizer", "adobe eds", "adobe target tutorial", and "aem developer certification".
+- Whether the AJO vs Campaign post keeps its comparison impressions after its retitle.

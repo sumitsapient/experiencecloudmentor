@@ -17,6 +17,8 @@ faqs:
 
 The Real-Time CDP Developer certification tests whether you can make connected platform decisions across data architecture, ingestion, identity, Profile, audiences, governance, and activation. Start with Adobe's current exam guide: exam names, codes, objectives, delivery providers, question counts, and passing requirements can change, so verify them on the official certification portal before building a study plan.
 
+*Not sure which Adobe exam fits you? Use the [Adobe certification path finder](/certifications/) to match a credential to your role and experience.*
+
 ## Think of it like an exam about plumbing, not decoration
 
 A lot of RTCDP learning content focuses on the audience-builder UI — the visible, "decorative" layer. This exam is much more interested in the plumbing underneath: how data is modeled, how identities resolve, how a profile actually gets assembled behind the scenes. If your hands-on experience is mostly point-and-click audience building, that's the gap to close first.

@@ -17,6 +17,8 @@ faqs:
 
 Adobe Journey Optimizer offer decisioning should be designed as a governed selection service, not a collection of campaign-specific conditions. A good design answers five questions in order: which placement is requesting content, which offers are eligible, which eligible offer ranks highest, what limits apply, and what happens when nothing qualifies.
 
+*New to AJO? Start with [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).*
+
 That separation matters. Marketers can change offers without rebuilding channel logic, while architects can keep eligibility, ranking, and regional controls consistent across web, app, email, and other supported surfaces.
 
 ## Start with the decision contract

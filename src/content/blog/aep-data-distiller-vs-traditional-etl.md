@@ -37,7 +37,7 @@ Data Distiller is a natural fit for AEP-specific preparation:
 - Calculating reusable aggregates for audience design.
 - Reshaping AEP datasets for approved downstream export.
 
-Developers work against the data as stored in AEP, with its XDM structures and dataset context. The output can remain near Profile, audiences, and Customer Journey Analytics. The [Data Distiller explainer](/blog/aep-data-distiller-explained) covers this operating model in more detail.
+Developers work against the data as stored in AEP, with its XDM structures and dataset context. The output can remain near Profile, audiences, and Customer Journey Analytics. The [Data Distiller explainer](/blog/aep-data-distiller-explained/) covers this operating model in more detail.
 
 Data Distiller does not automatically make an output part of Profile. The output schema and dataset require correct identities and Profile enablement. Scheduled SQL also has a cadence, so it is not the right mechanism for every immediate event response.
 

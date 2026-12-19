@@ -1,12 +1,15 @@
 ---
 title: "AEP Profile Not Appearing After Ingestion: Troubleshooting Guide"
 slug: "aep-profile-not-appearing-after-ingestion"
-description: "Diagnose why an ingested record does not appear in AEP Real-Time Customer Profile, from dataset settings and identities to merge policies and processing latency."
+description: "Why ingested data is missing from AEP Real-Time Customer Profile: the two settings that enable it, identity checks, merge policies, and processing latency."
 author: "Gaurav Agarwal"
 publishDate: 2026-08-29
+modifiedDate: 2026-12-19
 tags: ["AEP", "Real-Time Customer Profile", "Troubleshooting"]
 featured: false
 faqs:
+  - question: "Which two options are required to enable ingested data for Real-Time Customer Profile?"
+    answer: "Enable the schema for Profile and enable the dataset for Profile. The schema needs a primary identity field (or an identity map) before it can be enabled, and only records ingested into a Profile-enabled dataset are added to Real-Time Customer Profile."
   - question: "Why is data in an AEP dataset but not in Real-Time Customer Profile?"
     answer: "The schema or dataset may not be enabled for Profile, the record may lack a valid identity, processing may still be underway, or you may be viewing it with the wrong namespace or merge policy."
   - question: "Does enabling an AEP dataset for Profile add all old records automatically?"
@@ -29,7 +32,7 @@ If the record is absent, stop there and fix ingestion. Profile diagnostics canno
 
 ## Confirm Profile enablement
 
-Both the schema and dataset must support the Real-Time Customer Profile use case. Confirm the schema uses an appropriate XDM class and includes an identity field. Then verify the specific dataset is enabled for Profile.
+**Two settings are required to enable ingested data for Real-Time Customer Profile: the schema must be enabled for Profile, and the dataset must be enabled for Profile.** If either is off, the data lands in the data lake but never reaches the profile store. Both the schema and dataset must support the Real-Time Customer Profile use case. Confirm the schema uses an appropriate XDM class and includes an identity field. Then verify the specific dataset is enabled for Profile.
 
 Record when each setting was enabled. Do not toggle Profile off and on as an experiment in production: enablement has downstream consequences and may be irreversible through ordinary UI operations. If older data was loaded before enablement, determine through documentation and controlled testing whether reingestion is required.
 

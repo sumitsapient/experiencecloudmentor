@@ -1,0 +1,432 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+/**
+ * Adobe Experience Cloud certification hub.
+ * Credential names are described by product, role, and level on purpose: Adobe renames and
+ * retires individual exams, so every recommendation points readers to the official catalog.
+ */
+const CATALOG_URL = 'https://certification.adobe.com/certifications/landing';
+
+const levels = [
+  {
+    name: 'Professional',
+    experience: 'About 0–12 months',
+    who: 'You have started working with the product and can complete common tasks with some guidance.',
+  },
+  {
+    name: 'Expert',
+    experience: 'About 1–3 years',
+    who: 'You implement or operate the product independently on real projects and can explain the trade-offs.',
+  },
+  {
+    name: 'Master',
+    experience: 'About 3–5 years',
+    who: 'You architect multi-product solutions, lead complex projects, and mentor other team members.',
+  },
+];
+
+type ProductKey = 'aem' | 'eds' | 'rtcdp' | 'ajo' | 'target' | 'cja';
+
+interface Product {
+  key: ProductKey;
+  name: string;
+  short: string;
+  /** Credential family the exam is listed under, when it differs from the product (EDS → AEM Sites). */
+  credential?: string;
+  summary: string;
+  roles: string[];
+  studyGuide?: { href: string; label: string };
+  interview?: { href: string; label: string };
+  architectInterview?: { href: string; label: string };
+  learn?: { href: string; label: string };
+  course?: { href: string; label: string };
+  note?: string;
+}
+
+const products: Product[] = [
+  {
+    key: 'aem',
+    name: 'Adobe Experience Manager (AEM) Sites',
+    short: 'AEM Sites',
+    summary: 'Developer, business practitioner, and architect credentials covering components, Sling, HTL, Dispatcher, workflows, and AEM as a Cloud Service.',
+    roles: ['Developer', 'Business Practitioner', 'Architect'],
+    studyGuide: { href: '/blog/aem-sites-developer-certification-guide/', label: 'AEM Developer certification study plan' },
+    interview: { href: '/blog/aem-developer-interview-questions/', label: 'AEM developer interview questions' },
+    architectInterview: { href: '/blog/aem-solution-architect-interview-questions/', label: 'AEM solution architect interview questions' },
+    learn: { href: '/blog/build-aem-component-sling-models/', label: 'Sling Models in AEM, step by step' },
+    course: { href: '/courses/aem-developer/', label: 'AEM Developer & Architect training' },
+  },
+  {
+    key: 'eds',
+    name: 'Edge Delivery Services (EDS)',
+    short: 'Edge Delivery Services',
+    credential: 'AEM Sites',
+    summary: 'EDS skills are assessed within the AEM Sites credential family rather than as a large standalone track. Check the catalog for any new EDS-specific exam.',
+    roles: ['Developer', 'Architect'],
+    studyGuide: { href: '/blog/aem-sites-developer-certification-guide/', label: 'AEM Developer certification study plan' },
+    learn: { href: '/blog/what-is-adobe-edge-delivery-services/', label: 'What is Edge Delivery Services?' },
+    course: { href: '/courses/eds/', label: 'Edge Delivery Services training' },
+    note: 'Prepare with the AEM Sites credential for your role, and build hands-on EDS experience alongside it.',
+  },
+  {
+    key: 'rtcdp',
+    name: 'Adobe Experience Platform & Real-Time CDP',
+    short: 'AEP / Real-Time CDP',
+    summary: 'Credentials covering XDM schemas, identity, profiles, audiences, destinations, data governance, and platform foundations.',
+    roles: ['Developer', 'Business Practitioner', 'Architect'],
+    studyGuide: { href: '/blog/rtcdp-developer-certification-guide/', label: 'Real-Time CDP Developer exam guide' },
+    interview: { href: '/blog/aep-developer-interview-questions/', label: 'AEP developer interview questions' },
+    learn: { href: '/blog/aep-rtcdp-ajo-explained/', label: 'AEP, RTCDP, AJO, and CJA explained' },
+    course: { href: '/courses/rtcdp/', label: 'Real-Time CDP training' },
+  },
+  {
+    key: 'ajo',
+    name: 'Adobe Journey Optimizer (AJO)',
+    short: 'Journey Optimizer',
+    summary: 'Developer and business practitioner credentials covering journeys, events, channels, personalization, offer decisioning, and governance on AEP.',
+    roles: ['Developer', 'Business Practitioner'],
+    studyGuide: { href: '/blog/ajo-developer-certification-study-guide/', label: 'AJO Developer certification study guide' },
+    interview: { href: '/blog/ajo-developer-interview-questions/', label: 'AJO developer interview questions' },
+    learn: { href: '/blog/adobe-journey-optimizer-guide/', label: 'What is Adobe Journey Optimizer?' },
+    course: { href: '/courses/ajo/', label: 'Adobe Journey Optimizer training' },
+  },
+  {
+    key: 'target',
+    name: 'Adobe Target',
+    short: 'Adobe Target',
+    summary: 'Business practitioner and developer credentials covering activities, audiences, experimentation, personalization, and implementation.',
+    roles: ['Developer', 'Business Practitioner'],
+    studyGuide: { href: '/blog/adobe-target-tutorial-for-beginners/', label: 'Adobe Target tutorial for beginners' },
+    interview: { href: '/blog/adobe-target-interview-questions/', label: 'Adobe Target interview questions' },
+    learn: { href: '/blog/adobe-target-profile-scripts-and-attributes/', label: 'Adobe Target profile scripts and attributes' },
+    course: { href: '/courses/adobe-target/', label: 'Adobe Target training' },
+  },
+  {
+    key: 'cja',
+    name: 'Customer Journey Analytics (CJA)',
+    short: 'Customer Journey Analytics',
+    summary: 'Credentials covering connections, data views, cross-channel analysis, and reporting on AEP data.',
+    roles: ['Developer', 'Business Practitioner'],
+    studyGuide: { href: '/blog/customer-journey-analytics-connection-data-view-design/', label: 'CJA connections and data views' },
+    learn: { href: '/blog/adobe-analytics-vs-customer-journey-analytics/', label: 'Adobe Analytics vs Customer Journey Analytics' },
+  },
+];
+
+const faqs = [
+  {
+    q: 'What are the levels of Adobe Experience Cloud certification?',
+    a: 'Adobe Digital Experience certifications come in three levels: Professional (about 0–12 months of experience), Expert (about 1–3 years), and Master (about 3–5 years, aimed at architects). Each exam page lists its own recommended experience.',
+  },
+  {
+    q: 'Which Adobe certification should I take first?',
+    a: 'Start with the product you use most and the level that matches your hands-on experience. Most developers with a year or more of project work target an Expert credential. Choose Professional if you are new to the product, and Master only once you design multi-product solutions.',
+  },
+  {
+    q: 'How long are Adobe Experience Cloud certifications valid?',
+    a: 'Adobe Digital Experience certifications are valid for two years and can be renewed before they expire. Check the current renewal rules for your credential in the Adobe Certification portal.',
+  },
+  {
+    q: 'How much does an Adobe certification exam cost?',
+    a: 'Fees depend on the exam level, country, currency, and taxes, and Adobe can change them. Check the official checkout amount in the Adobe Certification portal before booking.',
+  },
+  {
+    q: 'Do I need training before taking an Adobe certification exam?',
+    a: 'No. Adobe does not require formal training before an exam, but hands-on project experience matters because most questions are scenario-based.',
+  },
+  {
+    q: 'Is there an Edge Delivery Services certification?',
+    a: 'EDS skills are covered within the AEM Sites credential family. Adobe adds and retires exams over time, so search the official catalog for the current EDS coverage before you prepare.',
+  },
+];
+
+const canonicalURL = new URL('/certifications/', Astro.site).toString();
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: 'Adobe Certifications', item: canonicalURL },
+    ],
+  },
+];
+
+// Only the fields the path finder needs are shipped to the browser.
+const finderData = Object.fromEntries(
+  products.map((p) => [
+    p.key,
+    {
+      short: p.short,
+      credential: p.credential ?? p.short,
+      roles: p.roles,
+      note: p.note ?? null,
+      links: [p.studyGuide, p.learn, p.interview, p.architectInterview, p.course].filter(Boolean),
+    },
+  ])
+);
+---
+
+<BaseLayout
+  title="Adobe Experience Cloud Certifications: Which to Take"
+  description="Find the right Adobe Experience Cloud certification for AEM, EDS, Real-Time CDP, AJO, Target, or CJA by role and experience, with free study guides."
+  keywords={['Adobe certification', 'Adobe Experience Cloud certification', 'AEM certification', 'Adobe Target certification', 'RTCDP certification', 'AJO certification']}
+  schema={schema}
+>
+  <Header />
+  <main class="flex-1">
+    <section class="bg-brand-50/60">
+      <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+        <span class="inline-block rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold text-brand-700">Certification guide</span>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl">Adobe Experience Cloud certifications: which one should you take?</h1>
+        <p class="mt-5 max-w-2xl text-lg text-ink-700">
+          <strong>Pick the product you work with most, then match the level to your hands-on experience.</strong>{' '}
+          Professional suits about a year or less, Expert suits about 1–3 years, and Master suits architects with about 3–5 years.
+          Answer three questions below to get a personal certification path with free study guides.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive path finder -->
+    <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="finder-heading">
+      <h2 id="finder-heading" class="text-2xl font-bold tracking-tight text-ink-900">Find your certification path</h2>
+      <form id="cert-finder" class="mt-6 grid gap-8 rounded-2xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink-900">1. Which product do you work with most?</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            {products.map((p, i) => (
+              <label class="finder-option">
+                <input type="radio" name="product" value={p.key} checked={i === 0} class="sr-only" />
+                <span>{p.short}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink-900">2. What best describes your role?</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            <label class="finder-option"><input type="radio" name="role" value="Developer" checked class="sr-only" /><span>Developer / engineer</span></label>
+            <label class="finder-option"><input type="radio" name="role" value="Business Practitioner" class="sr-only" /><span>Marketer / analyst / admin</span></label>
+            <label class="finder-option"><input type="radio" name="role" value="Architect" class="sr-only" /><span>Architect / tech lead</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink-900">3. How much hands-on experience do you have with it?</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            <label class="finder-option"><input type="radio" name="experience" value="0" class="sr-only" /><span>Less than a year</span></label>
+            <label class="finder-option"><input type="radio" name="experience" value="1" checked class="sr-only" /><span>1–3 years</span></label>
+            <label class="finder-option"><input type="radio" name="experience" value="3" class="sr-only" /><span>3+ years</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div id="finder-result" class="mt-6 rounded-2xl border border-brand-200 bg-brand-50/60 p-6 sm:p-8" aria-live="polite">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">Your recommended path</p>
+        <p id="finder-title" class="mt-2 text-2xl font-bold text-ink-900">AEM Sites Developer — Expert level</p>
+        <p id="finder-why" class="mt-2 text-ink-700">With 1–3 years of hands-on work, the Expert level matches what you already do on projects.</p>
+        <ol id="finder-steps" class="mt-4 list-decimal space-y-1 pl-5 text-sm text-ink-700"></ol>
+        <p class="mt-5 text-sm font-semibold text-ink-900">Free resources for this path</p>
+        <ul id="finder-links" class="mt-2 space-y-1 text-sm"></ul>
+        <p class="mt-5 text-xs text-ink-500">
+          Adobe renames, updates, and retires exams. Confirm the exact credential name, exam guide, and fee in the
+          <a href={CATALOG_URL} target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">official Adobe Certification catalog</a>.
+        </p>
+      </div>
+      <noscript>
+        <p class="mt-4 text-sm text-ink-600">The path finder needs JavaScript. Every product's recommendations are also listed below.</p>
+      </noscript>
+    </section>
+
+    <!-- Levels -->
+    <section class="border-t border-ink-100 bg-ink-50/60" aria-labelledby="levels-heading">
+      <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 id="levels-heading" class="text-2xl font-bold tracking-tight text-ink-900">The three Adobe certification levels</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {levels.map((level) => (
+            <div class="rounded-xl border border-ink-100 bg-white p-5">
+              <p class="text-lg font-bold text-ink-900">{level.name}</p>
+              <p class="mt-1 text-sm font-semibold text-brand-700">{level.experience}</p>
+              <p class="mt-3 text-sm text-ink-700">{level.who}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 text-sm text-ink-600">
+          The experience ranges are Adobe's general guidance, and each exam page lists its own recommendation. Certifications are valid for two years and can be renewed.
+          For fees, read <a href="/blog/adobe-certification-costs-by-country/" class="text-brand-600 hover:underline">Adobe certification costs by country</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Static, crawlable list of every product path -->
+    <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="products-heading">
+      <h2 id="products-heading" class="text-2xl font-bold tracking-tight text-ink-900">Certifications by product</h2>
+      <div class="mt-6 space-y-6">
+        {products.map((p) => (
+          <article id={p.key} class="rounded-2xl border border-ink-100 p-6">
+            <h3 class="text-xl font-bold text-ink-900">{p.name} certification</h3>
+            <p class="mt-2 text-ink-700">{p.summary}</p>
+            <p class="mt-3 text-sm text-ink-600"><span class="font-semibold text-ink-900">Roles:</span> {p.roles.join(' · ')}</p>
+            <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+              {[p.studyGuide, p.learn, p.interview, p.architectInterview, p.course].filter(Boolean).map((link) => (
+                <li><a href={link!.href} class="text-brand-600 hover:underline">{link!.label} →</a></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- How to prepare -->
+    <section class="border-t border-ink-100 bg-ink-50/60" aria-labelledby="prepare-heading">
+      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 id="prepare-heading" class="text-2xl font-bold tracking-tight text-ink-900">How to prepare for any Adobe certification</h2>
+        <ol class="mt-6 list-decimal space-y-3 pl-5 text-ink-700">
+          <li><strong>Download the current exam guide</strong> from the official catalog and use its section weightings as your study budget.</li>
+          <li><strong>Build, don't just read.</strong> Most questions are scenarios, so work in a sandbox or a real project for every objective.</li>
+          <li><strong>Close gaps by section.</strong> Track weak objectives, and revisit them with Experience League documentation and hands-on repetition.</li>
+          <li><strong>Practice ethically.</strong> Use official practice material and your own scenario notes. Never use leaked exam content, which can void your certification.</li>
+          <li><strong>Plan the logistics.</strong> Check the proctoring requirements, ID rules, time zone, and booking country before you pay.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="cert-faq-heading">
+      <h2 id="cert-faq-heading" class="text-2xl font-bold tracking-tight text-ink-900">Frequently asked questions</h2>
+      <div class="mt-6 space-y-3">
+        {faqs.map((item) => (
+          <details class="group rounded-xl border border-ink-100 p-5 open:shadow-sm">
+            <summary class="cursor-pointer list-none font-semibold text-ink-900 marker:content-none">
+              <span class="flex items-center justify-between gap-4">
+                {item.q}
+                <span aria-hidden="true" class="text-brand-600 group-open:rotate-45">+</span>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700">{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <div class="mt-10 rounded-2xl bg-ink-900 p-8 text-white">
+        <p class="text-xl font-bold">Want a study plan built around your exam date?</p>
+        <p class="mt-2 text-ink-100">Our live training follows the official exam objectives and uses hands-on project scenarios.</p>
+        <a href="/contact/" class="mt-5 inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50">Talk to us about certification prep</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .finder-option {
+    display: block;
+    cursor: pointer;
+  }
+  .finder-option span {
+    display: block;
+    border: 1px solid var(--color-ink-100);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-700);
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .finder-option:hover span {
+    border-color: var(--color-brand-200);
+  }
+  .finder-option input:checked + span {
+    border-color: var(--color-brand-600);
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700);
+    font-weight: 600;
+  }
+  .finder-option input:focus-visible + span {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+</style>
+
+<script is:inline define:vars={{ finderData }}>
+  (function () {
+    const form = document.getElementById('cert-finder');
+    if (!form) return;
+    const el = (id) => document.getElementById(id);
+
+    function recommend() {
+      const fd = new FormData(form);
+      const product = finderData[fd.get('product')];
+      let role = fd.get('role');
+      const years = Number(fd.get('experience'));
+      const steps = [];
+      let level;
+      let why;
+
+      // Architects need the Master level, but only once they have the years. Before that, an Expert credential builds the base.
+      if (role === 'Architect' && !product.roles.includes('Architect')) {
+        role = 'Developer';
+        steps.push(`${product.short} has no separate architect track, so the Developer path is the most technical option.`);
+      }
+
+      if (role === 'Architect') {
+        if (years >= 3) {
+          level = 'Master';
+          why = 'You design solutions and have 3+ years of experience, which matches the Master level aimed at architects.';
+          steps.push(`If you don't hold one already, earn the ${product.credential} Developer Expert credential first. Many architects take it as a stepping stone.`);
+          steps.push(`Then prepare for the ${product.credential} Architect Master exam, which focuses on multi-product solution design and trade-offs.`);
+        } else {
+          level = 'Expert';
+          role = 'Developer';
+          why = 'The Master level expects about 3–5 years of experience. An Expert credential now builds the technical base you will need.';
+          steps.push(`Earn the ${product.credential} Developer Expert credential.`);
+          steps.push('Lead design decisions on real projects, then revisit the Master level when you have about 3 years of experience.');
+        }
+      } else if (years === 0) {
+        level = 'Professional';
+        why = 'With under a year of hands-on work, the Professional level validates the foundations without assuming deep project experience.';
+        steps.push(`Check whether a Professional-level ${product.credential} exam is currently offered. If not, use the Expert exam guide as your learning roadmap.`);
+        steps.push('Work through hands-on tutorials until you can complete common tasks without step-by-step instructions.');
+      } else {
+        level = 'Expert';
+        why = years >= 3
+          ? 'With 3+ years of experience, the Expert level should feel achievable. Plan the Master level next if you move into architecture.'
+          : 'With 1–3 years of hands-on work, the Expert level matches what you already do on projects.';
+        steps.push(`Download the current ${product.credential} ${role} Expert exam guide and weight your study by its sections.`);
+        steps.push('Practice each objective hands-on in a sandbox or project, then review your weak areas.');
+      }
+
+      if (product.note) steps.push(product.note);
+      steps.push('Confirm the exam name, fee, and booking options in the official Adobe Certification catalog.');
+
+      el('finder-title').textContent = `${product.credential} ${role} — ${level} level`;
+      el('finder-why').textContent = why;
+      el('finder-steps').replaceChildren(...steps.map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+      el('finder-links').replaceChildren(...product.links.map((link) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.textContent = `${link.label} →`;
+        a.className = 'text-brand-600 hover:underline';
+        li.append(a);
+        return li;
+      }));
+    }
+
+    form.addEventListener('change', recommend);
+    recommend();
+  })();
+</script>

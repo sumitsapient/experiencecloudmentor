@@ -40,6 +40,6 @@ This is why identity stitching isn't simply "same browser equals same customer."
 
 ## Where to start
 
-If you're building or maintaining an identity strategy on Adobe Experience Platform, this concept — along with namespaces, identity priority, and profile merge policies — is core material in our [RTCDP course](/courses/rtcdp). Once profiles are stitched correctly, the [AJO course](/courses/ajo) covers how to safely act on them without misfiring on the wrong person.
+If you're building or maintaining an identity strategy on Adobe Experience Platform, this concept — along with namespaces, identity priority, and profile merge policies — is core material in our [RTCDP course](/courses/rtcdp/). Once profiles are stitched correctly, the [AJO course](/courses/ajo/) covers how to safely act on them without misfiring on the wrong person.
 
-Have a specific identity-resolution scenario you're wrestling with? [Reach out](/contact) — happy to walk through it.
+Have a specific identity-resolution scenario you're wrestling with? [Reach out](/contact/) — happy to walk through it.

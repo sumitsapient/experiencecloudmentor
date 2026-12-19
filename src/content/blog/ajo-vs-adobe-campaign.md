@@ -1,12 +1,19 @@
 ---
-title: "Adobe Journey Optimizer vs Adobe Campaign: Which Should You Use?"
+title: "Adobe Journey Optimizer vs Adobe Campaign: Which to Use?"
 slug: "ajo-vs-adobe-campaign"
-description: "Compare Adobe Journey Optimizer and Adobe Campaign across data, journeys, channels, operations, migration, and global delivery requirements."
+description: "Adobe Journey Optimizer vs Adobe Campaign compared on data, journeys, channels, pricing model, and migration, and when to use each or run both."
 author: "Gaurav Agarwal"
 publishDate: 2026-09-09
+modifiedDate: 2026-12-19
 tags: ["AJO", "Adobe Campaign", "Comparison"]
 featured: false
 faqs:
+  - question: "What is Adobe Journey Optimizer?"
+    answer: "Adobe Journey Optimizer (AJO) is Adobe's application for real-time, cross-channel journeys and campaigns built natively on Adobe Experience Platform. It uses Real-Time Customer Profile, audiences, and events to decide who receives which message, on which channel, and when."
+  - question: "How much does Adobe Journey Optimizer cost?"
+    answer: "Adobe does not publish list pricing for AJO. It is licensed through Adobe sales, and the price depends on the package, profile volume, channels, and other entitlements in your contract. Request a quote based on your expected profiles, message volume, and channels."
+  - question: "Does Adobe Campaign have a journey builder?"
+    answer: "Adobe Campaign builds multi-step programs with workflows and campaign orchestration rather than a product called Journey Builder, which is a Salesforce Marketing Cloud term. In the Adobe stack, real-time journeys on an event-driven canvas are built in Adobe Journey Optimizer."
   - question: "Is Adobe Journey Optimizer replacing Adobe Campaign?"
     answer: "Not as a universal one-for-one replacement. AJO and Adobe Campaign have different data foundations, operating models, and strengths. Organizations should evaluate actual journeys, channels, integrations, and migration effort rather than assume every Campaign workload belongs in AJO."
   - question: "Can Adobe Journey Optimizer and Adobe Campaign run together?"
@@ -18,6 +25,22 @@ faqs:
 Choose Adobe Journey Optimizer when Adobe Experience Platform profiles, events, audiences, and real-time decisions are the intended foundation for customer engagement. Choose Adobe Campaign when its campaign workflows, data model, channel operations, and existing integrations already fit the work. For many established organizations, the responsible answer is a staged coexistence or migration rather than an immediate replacement.
 
 The products overlap in customer communication, but they are not interchangeable screens over the same architecture. The decision should begin with data and operating requirements, not a feature checklist.
+
+## What is Adobe Journey Optimizer, in short?
+
+Adobe Journey Optimizer (AJO) is Adobe's application for orchestrating real-time, cross-channel customer journeys and campaigns. It runs natively on Adobe Experience Platform, so it reads Real-Time Customer Profile data, AEP audiences, and streaming events directly instead of syncing them from a separate marketing database.
+
+In practice, AJO lets teams:
+
+- trigger journeys from events (a purchase, an abandoned cart, a service signal) or from audience qualification;
+- send messages across channels such as email, SMS, push, in-app, and web;
+- personalize content with profile attributes and offer decisioning;
+- apply consent, frequency, and suppression rules managed in AEP;
+- measure journeys with built-in reports and Customer Journey Analytics.
+
+**How AJO is priced:** Adobe does not publish list prices. AJO is sold through Adobe under contract, and cost depends on the package, licensed profile volume, channels, and add-ons. Model your expected profiles and message volume before asking for a quote.
+
+**Adobe Campaign** is Adobe's longer-established campaign management product. It has its own data model and builds multi-step programs with workflows rather than a "journey builder". Campaign is strongest for scheduled, segmentation-heavy, and operationally complex batch campaigns. The rest of this guide compares the two in detail. For a full tour of AJO's features, benefits, limitations, and alternatives, read [What is Adobe Journey Optimizer? The complete guide](/blog/adobe-journey-optimizer-guide/).
 
 ## Compare the data foundation first
 

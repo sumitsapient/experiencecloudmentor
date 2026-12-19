@@ -17,6 +17,8 @@ faqs:
 
 Edge Delivery Services (EDS) is a web delivery architecture focused on fast pages, rapid publishing, and lightweight development. Content comes from an authoring source, project code comes from a Git repository, and the service combines them into optimized pages delivered through an edge network. Unlike traditional AEM Sites, a public request does not invoke Sling to render a component tree on a publish server.
 
+*New to EDS? Start with [What is Adobe Edge Delivery Services?](/blog/what-is-adobe-edge-delivery-services/) for the beginner overview.*
+
 ## The architecture in one request
 
 When a visitor requests an EDS page, the service resolves the URL to published content, returns normalized HTML through its caching layer, and loads the site's CSS and JavaScript. Client-side code decorates the document, converts authored structures into blocks, and progressively enhances the page.

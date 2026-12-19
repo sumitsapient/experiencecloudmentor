@@ -17,6 +17,8 @@ faqs:
 
 Adobe Target profile scripts are best used for small, reusable visitor-level decisions that Target must evaluate consistently across activities. They are not a general data transformation layer. Before creating one, define its source values, update trigger, persistence requirement, consumers, default state, and owner.
 
+*New to Adobe Target? Follow the [Adobe Target tutorial for beginners](/blog/adobe-target-tutorial-for-beginners/) to run your first A/B test.*
+
 An attribute without that contract can remain on a profile long after the team forgets how it was produced.
 
 ## Distinguish attribute sources

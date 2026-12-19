@@ -2,6 +2,8 @@
 title: "Adobe Target Training"
 slug: "adobe-target"
 tagline: "Run high-impact A/B tests and personalization programs with Adobe Target."
+seoTitle: "Adobe Target Training & Tutorial for Beginners"
+seoDescription: "Live Adobe Target training for beginners: A/B and multivariate tests, Experience Targeting, Web SDK setup, and reporting. 1:1 or small batch, worldwide."
 category: "Adobe Target"
 level: "Beginner"
 duration: "3 weeks (weekday) or ~4-5 weeks (weekend)"
