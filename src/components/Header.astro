@@ -1,7 +1,6 @@
 ---
 import SearchModal from './SearchModal.astro';
 
-import { courseRegions } from '../utils/coursePricing';
 import { getSiteLocale, localizePath } from '../utils/siteLocales';
 
 import type { CourseLocale } from '../utils/coursePricing';
@@ -13,7 +12,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const currentLocale = locale ?? getSiteLocale(Astro.url.pathname);
-const currentRegion = courseRegions.find((region) => region.locale === currentLocale)!;
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -26,10 +24,6 @@ const navItems = [
   { href: '/contact/', label: 'Contact' },
 ].map((item) => ({ ...item, href: localizePath(item.href, currentLocale) }));
 const currentPath = Astro.url.pathname;
-const regionLinks = courseRegions.map((region) => ({
-  ...region,
-  href: `${localizePath(currentPath, region.locale)}?region=${region.locale}`,
-}));
 ---
 
 <header class="sticky top-0 z-50 border-b border-ink-100 bg-white/90 backdrop-blur">
@@ -39,28 +33,6 @@ const regionLinks = courseRegions.map((region) => ({
     </a>
 
     <div class="flex items-center gap-2">
-      <details class="relative">
-        <summary class="cursor-pointer rounded-md px-2 py-2 text-sm font-medium text-ink-700 hover:text-brand-600">
-          {currentRegion.label}
-        </summary>
-        <ul class="absolute right-0 z-50 mt-2 max-h-80 w-56 overflow-y-auto rounded-xl border border-ink-100 bg-white p-2 shadow-lg">
-          {regionLinks.map((region) => (
-            <li>
-              <a
-                href={region.href}
-                aria-current={currentLocale === region.locale ? 'page' : undefined}
-                class:list={[
-                  'block rounded-lg px-3 py-2 text-sm hover:bg-brand-50 hover:text-brand-700',
-                  { 'bg-brand-50 font-semibold text-brand-700': currentLocale === region.locale },
-                ]}
-              >
-                {region.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-
       <SearchModal locale={currentLocale} />
 
       <button
