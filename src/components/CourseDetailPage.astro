@@ -31,7 +31,6 @@ const languageAlternates = [
   ...courseRegions.map((region) => ({ hreflang: region.hreflang, href: courseURL(region.locale) })),
   { hreflang: 'x-default', href: courseURL('en') },
 ];
-const regionLinks = courseRegions;
 
 // Free guides on the same product: internal links that pass relevance to the course page
 // and give learners a way to sample the teaching before they enquire.
@@ -205,22 +204,6 @@ const schema = [
           Contact us for the full-course fee based on the agreed schedule and training hours. USD and GBP conversions
           are approximate, rounded to the nearest 50 using rates from {coursePriceConversionDate}.
         </p>
-        <nav aria-label="Regional versions" class="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink-600">
-          <span class="font-medium">Region:</span>
-          {regionLinks.map((region) => (
-            <a
-              href={`${courseURL(region.locale)}?region=${region.locale}`}
-              aria-current={locale === region.locale ? 'page' : undefined}
-              class:list={[
-                'rounded-full px-3 py-1 hover:bg-white hover:text-brand-700',
-                { 'bg-white font-semibold text-brand-700': locale === region.locale },
-              ]}
-            >
-              {region.label}
-            </a>
-          ))}
-        </nav>
-
         {data.pacingOptions.length > 0 && (
           <div class="mt-8">
             <h2 class="text-sm font-semibold text-ink-900">Choose a learning schedule</h2>

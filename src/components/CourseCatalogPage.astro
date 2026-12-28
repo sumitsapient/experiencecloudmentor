@@ -24,7 +24,6 @@ const languageAlternates = [
   ...courseRegions.map((region) => ({ hreflang: region.hreflang, href: catalogURL(region.locale) })),
   { hreflang: 'x-default', href: catalogURL('en') },
 ];
-const regionLinks = courseRegions;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -63,22 +62,6 @@ const schema = {
         Training rate: {courseRate.amount} per participant per 8-hour day. USD and GBP conversions are approximate,
         rounded to the nearest 50 using rates from {coursePriceConversionDate}.
       </p>
-
-      <nav aria-label="Regional versions" class="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-600">
-        <span class="font-medium">Region:</span>
-        {regionLinks.map((region) => (
-          <a
-            href={`${catalogURL(region.locale)}?region=${region.locale}`}
-            aria-current={locale === region.locale ? 'page' : undefined}
-            class:list={[
-              'rounded-full px-3 py-1 hover:bg-brand-50 hover:text-brand-700',
-              { 'bg-brand-50 font-semibold text-brand-700': locale === region.locale },
-            ]}
-          >
-            {region.label}
-          </a>
-        ))}
-      </nav>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {courses.map((course) => (

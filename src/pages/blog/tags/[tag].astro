@@ -34,14 +34,19 @@ const locale = getSiteLocale(Astro.url.pathname);
 const tag = Astro.params.tag!;
 const guide = getTopicGuide(tag, label);
 const canonicalURL = new URL(localizePath(`/blog/tags/${tag}/`, locale), Astro.site).toString();
+const schemaLanguage = locale === 'en'
+  ? 'en'
+  : locale.replace(/-([a-z]+)/, (_, region: string) => `-${region.toUpperCase()}`);
 
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${canonicalURL}#collectionpage`,
     name: guide.title,
     description: guide.description,
     url: canonicalURL,
+    inLanguage: schemaLanguage,
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: posts.map((post, index) => ({
@@ -56,8 +61,8 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(localizePath('/', locale), Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(localizePath('/blog/', locale), Astro.site).toString() },
       { '@type': 'ListItem', position: 3, name: guide.title, item: canonicalURL },
     ],
   },
