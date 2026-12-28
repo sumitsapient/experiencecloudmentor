@@ -30,6 +30,7 @@ const lastModified = contentLastModified();
 // https://astro.build/config
 export default defineConfig({
   site,
+  compressHTML: false,
   i18n: {
     defaultLocale: 'en',
     locales: [
