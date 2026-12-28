@@ -30,6 +30,29 @@ const lastModified = contentLastModified();
 // https://astro.build/config
 export default defineConfig({
   site,
+  i18n: {
+    defaultLocale: 'en',
+    locales: [
+      'en',
+      'en-in',
+      'en-us',
+      'en-gb',
+      'en-ca',
+      'en-au',
+      'en-sg',
+      'en-ae',
+      'en-nz',
+      'en-za',
+      'en-ie',
+      'en-hk',
+      'en-my',
+      'en-ph',
+      'en-ng',
+    ],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     sitemap({
       serialize(item) {

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import CourseCard from './CourseCard.astro';
+import type { CollectionEntry } from 'astro:content';
+import { coursePriceConversionDate, courseRegions, getCourseRate, type CourseLocale } from '../utils/coursePricing';
+
+interface Props {
+  courses: CollectionEntry<'courses'>[];
+  locale?: CourseLocale;
+}
+
+const { courses: entries, locale = 'en' } = Astro.props;
+const courses = [...entries].sort((a, b) => a.data.order - b.data.order);
+const courseRate = getCourseRate(locale);
+const localePrefix = locale === 'en' ? '' : `/${locale}`;
+const courseBasePath = `${localePrefix}/courses`;
+const htmlLang = locale === 'en' ? 'en' : locale.replace(/-([a-z]+)/, (_, region: string) => `-${region.toUpperCase()}`);
+const ogLocale = locale === 'en' ? 'en_US' : htmlLang.replace('-', '_');
+const catalogURL = (region: NonNullable<Props['locale']>) =>
+  new URL(`${region === 'en' ? '' : `/${region}`}/courses/`, Astro.site).toString();
+const languageAlternates = [
+  ...courseRegions.map((region) => ({ hreflang: region.hreflang, href: catalogURL(region.locale) })),
+  { hreflang: 'x-default', href: catalogURL('en') },
+];
+const regionLinks = courseRegions;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: courses.map((course, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`${courseBasePath}/${course.data.slug}/`, Astro.site).toString(),
+    name: course.data.title,
+  })),
+};
+---
+
+<BaseLayout
+  title="Courses"
+  description="Hands-on courses covering AEM development, AEM architecture, EDS, RTCDP, AJO, and Adobe Target — delivered live, 1:1 or in small batches."
+  keywords={['AEM courses', 'RTCDP training', 'AJO training', 'Adobe Target training', 'EDS training', 'Adobe Experience Cloud courses']}
+  schema={schema}
+  htmlLang={htmlLang}
+  ogLocale={ogLocale}
+  alternates={languageAlternates}
+>
+  <Header locale={locale} />
+  <main class="flex-1">
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <span class="inline-block rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold text-brand-700">
+        Courses
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+        Adobe Experience Cloud Training Programs
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-ink-500">
+        Hands-on courses covering AEM development, AEM architecture, EDS, RTCDP, AJO, and Adobe Target — delivered live,
+        1:1 or in small batches.
+      </p>
+      <p class="mt-3 text-sm text-ink-600">
+        Training rate: {courseRate.amount} per participant per 8-hour day. USD and GBP conversions are approximate,
+        rounded to the nearest 50 using rates from {coursePriceConversionDate}.
+      </p>
+
+      <nav aria-label="Regional versions" class="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-600">
+        <span class="font-medium">Region:</span>
+        {regionLinks.map((region) => (
+          <a
+            href={catalogURL(region.locale)}
+            aria-current={locale === region.locale ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3 py-1 hover:bg-brand-50 hover:text-brand-700',
+              { 'bg-brand-50 font-semibold text-brand-700': locale === region.locale },
+            ]}
+          >
+            {region.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {courses.map((course) => (
+          <CourseCard
+            slug={course.data.slug}
+            title={course.data.title}
+            tagline={course.data.tagline}
+            category={course.data.category}
+            level={course.data.level}
+            duration={course.data.duration}
+            price={courseRate.amount}
+            featured={course.data.featured}
+            instructor={course.data.instructor}
+            courseBasePath={courseBasePath}
+          />
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

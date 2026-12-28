@@ -69,23 +69,4 @@ const blog = defineCollection({
   }),
 });
 
-const caseStudies = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/case-studies' }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    category: z.enum(['AEM', 'RTCDP', 'AJO', 'Adobe Target', 'EDS']),
-    clientProfile: z.string(),
-    industry: z.string(),
-    region: z.string(),
-    consultant: z.enum(['Sumit Yadav', 'Gaurav Agarwal']),
-    technologies: z.array(z.string()).default([]),
-    problem: z.string(),
-    constraints: z.array(z.string()).default([]),
-    approach: z.string(),
-    outcome: z.string(),
-    order: z.number().default(99),
-  }),
-});
-
-export const collections = { courses, blog, caseStudies };
+export const collections = { courses, blog };

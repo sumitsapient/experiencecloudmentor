@@ -1,11 +1,18 @@
 ---
 import SearchModal from './SearchModal.astro';
+import type { CourseLocale } from '../utils/coursePricing';
 
+interface Props {
+  locale?: CourseLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+const coursesHref = `${locale === 'en' ? '' : `/${locale}`}/courses/`;
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
-  { href: '/courses/', label: 'Courses' },
+  { href: coursesHref, label: 'Courses' },
   { href: '/blog/', label: 'Blog' },
   { href: '/certifications/', label: 'Certifications' },
   { href: '/faq/', label: 'FAQ' },

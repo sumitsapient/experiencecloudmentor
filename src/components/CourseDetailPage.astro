@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import CourseCard from './CourseCard.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { isPublished } from '../utils/posts';
+import { slugifyTag } from '../utils/tags';
+import { coursePriceConversionDate, courseRegions, getCourseRate, type CourseLocale } from '../utils/coursePricing';
+
+interface Props {
+  course: CollectionEntry<'courses'>;
+  locale?: CourseLocale;
+}
+
+const { course, locale = 'en' } = Astro.props;
+const { data } = course;
+const courseRate = getCourseRate(locale);
+const { Content } = await render(course);
+const localePrefix = locale === 'en' ? '' : `/${locale}`;
+const courseBasePath = `${localePrefix}/courses`;
+const htmlLang = locale === 'en' ? 'en' : locale.replace(/-([a-z]+)/, (_, region: string) => `-${region.toUpperCase()}`);
+const ogLocale = locale === 'en' ? 'en_US' : htmlLang.replace('-', '_');
+const courseURL = (region: NonNullable<Props['locale']>) =>
+  new URL(`${region === 'en' ? '' : `/${region}`}/courses/${data.slug}/`, Astro.site).toString();
+const languageAlternates = [
+  ...courseRegions.map((region) => ({ hreflang: region.hreflang, href: courseURL(region.locale) })),
+  { hreflang: 'x-default', href: courseURL('en') },
+];
+const regionLinks = courseRegions;
+
+// Free guides on the same product: internal links that pass relevance to the course page
+// and give learners a way to sample the teaching before they enquire.
+const relatedGuides = (await getCollection('blog'))
+  .filter((post) => isPublished(post.data.publishDate) && post.data.tags.includes(data.category))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 6);
+
+const relatedCourses = (await getCollection('courses'))
+  .filter((other) => other.data.slug !== data.slug)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const faqs = [
+  {
+    question: `How is ${data.title} delivered?`,
+    answer: `The course is delivered ${data.deliveryMode.toLowerCase()}.`,
+  },
+  {
+    question: `How long does ${data.title} take?`,
+    answer: [
+      data.duration,
+      ...data.pacingOptions.map((option) => `${option.label}: ${option.schedule}`),
+    ].join('. '),
+  },
+  {
+    question: `Who should take this course?`,
+    answer: data.whoIsThisFor.join('; '),
+  },
+  {
+    question: `What are the prerequisites for ${data.title}?`,
+    answer: data.prerequisites.join('; '),
+  },
+  {
+    question: `What is the price for ${data.title}?`,
+    answer: `${courseRate.amount} per participant per 8-hour training day. Contact us for the full-course fee based on the agreed schedule and training hours.`,
+  },
+];
+
+const instructors = {
+  'Sumit Yadav': {
+    name: 'Sumit Yadav',
+    photo: '/team/sumit-yadav-256.jpg',
+    title: 'AEM Developer & Architect',
+    anchor: 'sumit-yadav',
+  },
+  'Gaurav Agarwal': {
+    name: 'Gaurav Agarwal',
+    photo: '/team/gaurav-agarwal-256.jpg',
+    title: 'Adobe Experience Cloud Specialist',
+    anchor: 'gaurav-agarwal',
+  },
+};
+const instructor = instructors[data.instructor];
+// RTCDP, AJO, and Adobe Target are co-trained by Sumit alongside Gaurav.
+const coInstructorNames =
+  data.instructor === 'Gaurav Agarwal' && ['rtcdp', 'ajo', 'adobe-target'].includes(data.slug)
+    ? ['Sumit Yadav']
+    : [];
+const trainerCards = [instructor, ...coInstructorNames.map((name) => instructors[name])];
+const instructorURL = new URL(`/about/#${instructor.anchor}`, Astro.site).toString();
+
+const keywords = [data.title, data.category, `${data.category} training`, `${data.category} course`, data.level, 'Adobe Experience Cloud'];
+
+const canonicalCourseURL = courseURL(locale);
+const courseIndexURL = new URL(`${courseBasePath}/`, Astro.site).toString();
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: data.title,
+    description: data.tagline,
+    url: canonicalCourseURL,
+    provider: { '@type': 'EducationalOrganization', '@id': `${Astro.site}#organization`, name: 'ExperienceCloudMentor' },
+    educationalLevel: data.level,
+    inLanguage: htmlLang,
+    hasCourseInstance: (data.pacingOptions.length > 0 ? data.pacingOptions : [{ label: data.deliveryMode, schedule: data.duration }]).map((option) => ({
+      '@type': 'CourseInstance',
+      name: option.label,
+      description: option.schedule,
+      courseMode: data.deliveryMode,
+      instructor: { '@type': 'Person', '@id': instructorURL, name: data.instructor, url: instructorURL },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: courseIndexURL },
+      { '@type': 'ListItem', position: 3, name: data.title, item: canonicalCourseURL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={data.seoTitle ?? data.title}
+  description={data.seoDescription ?? data.tagline}
+  keywords={keywords}
+  schema={schema}
+  htmlLang={htmlLang}
+  ogLocale={ogLocale}
+  alternates={languageAlternates}
+>
+  <Header locale={locale} />
+  <main class="flex-1">
+    <section class="bg-brand-50/60">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-brand-600">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href={`${courseBasePath}/`} class="hover:text-brand-600">Courses</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-medium text-ink-700">{data.category}</li>
+          </ol>
+        </nav>
+        <span class="mt-5 inline-block rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold text-brand-700">
+          {data.category}
+        </span>
+        <div class="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
+          <div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">{data.title}</h1>
+            <p class="mt-4 max-w-3xl text-lg leading-8 text-ink-600">{data.tagline}</p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="#curriculum" class="rounded-full border border-brand-300 bg-white px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">
+              Explore the curriculum
+            </a>
+            <a href="/contact/" class="rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+              Ask about this course
+            </a>
+          </div>
+        </div>
+
+        <dl class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-brand-100 bg-white p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-500">Duration</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-900">{data.duration}</dd>
+          </div>
+          <div class="rounded-xl border border-brand-100 bg-white p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-500">Format</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-900">{data.deliveryMode}</dd>
+          </div>
+          <div class="rounded-xl border border-brand-100 bg-white p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-500">Level</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-900">{data.level}</dd>
+          </div>
+          <div class="rounded-xl border border-brand-100 bg-white p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-500">Training rate</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-900">{courseRate.amount}</dd>
+            <dd class="mt-1 text-xs text-ink-500">Per participant / 8-hour day</dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-sm text-ink-600">
+          Live remote training is available worldwide, with scheduling across international time zones.
+          Contact us for the full-course fee based on the agreed schedule and training hours. USD and GBP conversions
+          are approximate, rounded to the nearest 50 using rates from {coursePriceConversionDate}.
+        </p>
+        <nav aria-label="Regional versions" class="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink-600">
+          <span class="font-medium">Region:</span>
+          {regionLinks.map((region) => (
+            <a
+              href={courseURL(region.locale)}
+              aria-current={locale === region.locale ? 'page' : undefined}
+              class:list={[
+                'rounded-full px-3 py-1 hover:bg-white hover:text-brand-700',
+                { 'bg-white font-semibold text-brand-700': locale === region.locale },
+              ]}
+            >
+              {region.label}
+            </a>
+          ))}
+        </nav>
+
+        {data.pacingOptions.length > 0 && (
+          <div class="mt-8">
+            <h2 class="text-sm font-semibold text-ink-900">Choose a learning schedule</h2>
+            <div class="mt-3 grid gap-4 sm:grid-cols-2">
+            {data.pacingOptions.map((option) => (
+              <div class="rounded-xl border border-brand-200 bg-white p-4">
+                <p class="text-sm font-semibold text-brand-700">{option.label}</p>
+                <p class="mt-1 text-sm text-ink-700">{option.schedule}</p>
+              </div>
+            ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-3">
+      <div class="md:col-span-2">
+        <h2 class="text-xl font-bold text-ink-900">Course overview</h2>
+        <div class="prose prose-slate mt-4 max-w-none text-ink-700">
+          <Content />
+        </div>
+
+        {data.outcomes.length > 0 && (
+          <section class="mt-10 rounded-2xl bg-brand-50/70 p-6" aria-labelledby="outcomes-heading">
+            <h2 id="outcomes-heading" class="text-xl font-bold text-ink-900">What you'll learn</h2>
+            <ul class="mt-4 grid gap-3 text-sm text-ink-700 sm:grid-cols-2">
+              {data.outcomes.map((item) => (
+                <li class="flex gap-2">
+                  <span class="font-bold text-brand-600" aria-hidden="true">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <h2 id="curriculum" class="mt-10 text-xl font-bold text-ink-900">Course curriculum</h2>
+        <div class="mt-4 space-y-4">
+          {data.curriculum.map((mod, i) => (
+            <details class="group rounded-xl border border-ink-100 p-4 open:shadow-sm" open={i === 0}>
+              <summary class="cursor-pointer list-none font-semibold text-ink-900 marker:content-none">
+                <span class="flex items-center justify-between">
+                  {mod.module}
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-ink-500 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </summary>
+              <ul class="mt-3 list-inside list-disc space-y-1 text-sm text-ink-700">
+                {mod.topics.map((topic) => <li>{topic}</li>)}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <aside class="space-y-8">
+        <div class="rounded-xl border border-ink-100 p-4">
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-ink-500">
+            {trainerCards.length > 1 ? 'Your Trainers' : 'Your Trainer'}
+          </h3>
+          <div class="mt-3 space-y-4">
+            {trainerCards.map((t) => (
+              <a href={`/about/#${t.anchor}`} class="flex items-center gap-3 group">
+                {t.photo ? (
+                  <img src={t.photo} alt={t.name} class="h-12 w-12 rounded-full object-cover" width="48" height="48" />
+                ) : (
+                  <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
+                    {t.name.split(' ').map((n) => n[0]).join('')}
+                  </span>
+                )}
+                <span>
+                  <span class="block text-sm font-semibold text-ink-900 group-hover:text-brand-600">{t.name}</span>
+                  <span class="block text-xs text-ink-500">{t.title}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+        {data.whoIsThisFor.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-ink-500">Who is this for</h3>
+            <ul class="mt-3 space-y-2 text-sm text-ink-700">
+              {data.whoIsThisFor.map((item) => <li>• {item}</li>)}
+            </ul>
+          </div>
+        )}
+        {data.prerequisites.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-ink-500">Prerequisites</h3>
+            <ul class="mt-3 space-y-2 text-sm text-ink-700">
+              {data.prerequisites.map((item) => <li>• {item}</li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </section>
+
+    <section class="border-t border-ink-100 bg-white" aria-labelledby="course-faq-heading">
+      <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 id="course-faq-heading" class="text-2xl font-bold tracking-tight text-ink-900">
+          Frequently asked questions
+        </h2>
+        <div class="mt-6 divide-y divide-ink-100 border-y border-ink-100">
+          {faqs.map((faq, i) => (
+            <details class="group py-4" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-900 marker:content-none">
+                {faq.question}
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-none text-ink-500 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p class="mt-3 text-sm leading-6 text-ink-600">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+        <a href="/contact/" class="mt-6 inline-flex rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+          Ask about dates and pricing
+        </a>
+      </div>
+    </section>
+
+    {relatedCourses.length > 0 && (
+      <section class="border-t border-ink-100 bg-ink-50/60" aria-labelledby="related-courses-heading">
+        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <h2 id="related-courses-heading" class="text-2xl font-bold tracking-tight text-ink-900">
+            Explore related training
+          </h2>
+          <p class="mt-2 text-ink-600">Continue building practical skills across Adobe Experience Cloud.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedCourses.map((relatedCourse) => (
+              <CourseCard
+                slug={relatedCourse.data.slug}
+                title={relatedCourse.data.title}
+                tagline={relatedCourse.data.tagline}
+                category={relatedCourse.data.category}
+                level={relatedCourse.data.level}
+                duration={relatedCourse.data.duration}
+                price={courseRate.amount}
+                featured={relatedCourse.data.featured}
+                instructor={relatedCourse.data.instructor}
+                courseBasePath={courseBasePath}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {relatedGuides.length > 0 && (
+      <section class="border-t border-ink-100 bg-ink-50/60" aria-labelledby="free-guides-heading">
+        <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+          <h2 id="free-guides-heading" class="text-2xl font-bold tracking-tight text-ink-900">Free {data.category} guides</h2>
+          <p class="mt-2 text-ink-600">Practical articles from the same curriculum — a good way to see how we teach before you enquire.</p>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+            {relatedGuides.map((guide) => (
+              <li>
+                <a href={`/blog/${guide.data.slug}/`} class="group block h-full rounded-xl border border-ink-100 bg-white p-5 hover:border-brand-200 hover:shadow-sm">
+                  <span class="block font-semibold text-ink-900 group-hover:text-brand-600">{guide.data.title}</span>
+                  <span class="mt-1 block text-sm text-ink-500">{guide.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={`/blog/tags/${slugifyTag(data.category)}/`} class="mt-6 inline-block text-sm font-semibold text-brand-600 hover:underline">All {data.category} guides →</a>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
