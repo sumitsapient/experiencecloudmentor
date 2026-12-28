@@ -6,8 +6,12 @@ import CourseCard from '../components/CourseCard.astro';
 import { getCollection } from 'astro:content';
 import { getCourseRate } from '../utils/coursePricing';
 
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
-const courseRate = getCourseRate('en');
+const locale = getSiteLocale(Astro.url.pathname);
+const courseRate = getCourseRate(locale);
+
 const coursesPerPage = 3;
 
 const credentials = [
@@ -32,7 +36,7 @@ const schema = {
   keywords={['AEM training', 'AEM freelancer', 'Adobe Experience Cloud training', 'Adobe Experience Cloud consultant', 'RTCDP training', 'AJO training', 'Adobe Target training', 'EDS training', 'Adobe certified trainer']}
   schema={schema}
 >
-  <Header />
+  <Header locale={locale} />
   <main class="flex-1">
     <!-- Hero -->
     <section class="bg-gradient-to-b from-brand-50 to-white">
@@ -52,13 +56,13 @@ const schema = {
             </p>
             <div class="mt-8 flex flex-wrap gap-4">
               <a
-                href="/services/"
+                href={localizePath('/services/', locale)}
                 class="rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
               >
                 Hire Me for a Project
               </a>
               <a
-                href="/courses/"
+                href={localizePath('/courses/', locale)}
                 class="rounded-full border border-ink-200 px-6 py-3 text-sm font-semibold text-ink-700 hover:bg-ink-50"
               >
                 Learn With Me
@@ -110,7 +114,7 @@ const schema = {
             Training rate: {courseRate.amount} per participant per 8-hour day. Ask us for the full-course fee based on the agreed schedule.
           </p>
         </div>
-        <a href="/courses/" class="hidden text-sm font-semibold text-brand-600 hover:underline sm:block">
+        <a href={localizePath('/courses/', locale)} class="hidden text-sm font-semibold text-brand-600 hover:underline sm:block">
           View all courses →
         </a>
       </div>

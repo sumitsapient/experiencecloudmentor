@@ -1,0 +1,10 @@
+---
+import BlogIndexPage from '../../blog/index.astro';
+import { getRegionalLocaleParams } from '../../../utils/siteLocales';
+
+export function getStaticPaths() {
+  return getRegionalLocaleParams().map(({ locale }) => ({ params: { locale } }));
+}
+---
+
+<BlogIndexPage />

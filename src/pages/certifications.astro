@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
+const locale = getSiteLocale(Astro.url.pathname);
 
 /**
  * Adobe Experience Cloud certification hub.
@@ -263,7 +266,7 @@ const finderData = Object.fromEntries(
         </div>
         <p class="mt-4 text-sm text-ink-600">
           The experience ranges are Adobe's general guidance, and each exam page lists its own recommendation. Certifications are valid for two years and can be renewed.
-          For fees, read <a href="/blog/adobe-certification-costs-by-country/" class="text-brand-600 hover:underline">Adobe certification costs by country</a>.
+          For fees, read <a href={localizePath('/blog/adobe-certification-costs-by-country/', locale)} class="text-brand-600 hover:underline">Adobe certification costs by country</a>.
         </p>
       </div>
     </section>
@@ -320,7 +323,7 @@ const finderData = Object.fromEntries(
       <div class="mt-10 rounded-2xl bg-ink-900 p-8 text-white">
         <p class="text-xl font-bold">Want a study plan built around your exam date?</p>
         <p class="mt-2 text-ink-100">Our live training follows the official exam objectives and uses hands-on project scenarios.</p>
-        <a href="/contact/" class="mt-5 inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50">Talk to us about certification prep</a>
+        <a href={localizePath('/contact/', locale)} class="mt-5 inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50">Talk to us about certification prep</a>
       </div>
     </section>
   </main>

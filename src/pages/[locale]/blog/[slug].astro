@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogPostPage from '../../blog/[slug].astro';
+import { getRegionalLocaleParams } from '../../../utils/siteLocales';
+import { isPublished } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter((post) => isPublished(post.data.publishDate));
+  const locales = getRegionalLocaleParams();
+  return locales.flatMap(({ locale }) =>
+    posts.map((post) => ({
+      params: { locale, slug: post.data.slug },
+      props: { post },
+    })),
+  );
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostPage post={post} />

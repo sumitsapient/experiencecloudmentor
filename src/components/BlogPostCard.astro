@@ -1,5 +1,6 @@
 ---
 import { slugifyTag } from '../utils/tags';
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
 
 interface Props {
   slug: string;
@@ -11,10 +12,11 @@ interface Props {
 }
 
 const { slug, title, description, publishDate, author, tags = [] } = Astro.props;
+const locale = getSiteLocale(Astro.url.pathname);
 ---
 
 <div class="group flex flex-col rounded-2xl border border-ink-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
-  <a href={`/blog/${slug}/`} class="flex flex-1 flex-col">
+  <a href={localizePath(`/blog/${slug}/`, locale)} class="flex flex-1 flex-col">
     <p class="text-xs font-medium text-ink-500">
       {publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       {' · '}{author}
@@ -32,7 +34,7 @@ const { slug, title, description, publishDate, author, tags = [] } = Astro.props
     <div class="mt-4 flex flex-wrap gap-2 border-t border-ink-100 pt-4">
       {tags.map((tag) => (
         <a
-          href={`/blog/tags/${slugifyTag(tag)}/`}
+          href={localizePath(`/blog/tags/${slugifyTag(tag)}/`, locale)}
           class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-600 hover:bg-brand-100"
         >
           {tag}

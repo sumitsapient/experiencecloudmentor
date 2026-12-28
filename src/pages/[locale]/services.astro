@@ -1,0 +1,10 @@
+---
+import ServicesPage from '../services.astro';
+import { getRegionalLocaleParams } from '../../utils/siteLocales';
+
+export function getStaticPaths() {
+  return getRegionalLocaleParams().map(({ locale }) => ({ params: { locale } }));
+}
+---
+
+<ServicesPage />

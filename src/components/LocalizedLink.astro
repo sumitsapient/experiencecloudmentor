@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, ...attributes } = Astro.props;
+const locale = getSiteLocale(Astro.url.pathname);
+const localizedHref = href?.startsWith('/') && !href.startsWith('//')
+  ? localizePath(href, locale)
+  : href;
+---
+
+<a {...attributes} href={localizedHref}><slot /></a>

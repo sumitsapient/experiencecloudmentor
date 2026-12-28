@@ -1,0 +1,10 @@
+---
+import ContactPage from '../contact.astro';
+import { getRegionalLocaleParams } from '../../utils/siteLocales';
+
+export function getStaticPaths() {
+  return getRegionalLocaleParams().map(({ locale }) => ({ params: { locale } }));
+}
+---
+
+<ContactPage />

@@ -1,4 +1,6 @@
 ---
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
 interface Props {
   slug: string;
   title: string;
@@ -21,12 +23,15 @@ const {
   price,
   featured = false,
   instructor,
-  courseBasePath = '/courses',
+
+  courseBasePath,
 } = Astro.props;
+const localizedCourseBasePath = courseBasePath ?? localizePath('/courses', getSiteLocale(Astro.url.pathname));
 ---
 
 <a
-  href={`${courseBasePath}/${slug}/`}
+  href={`${localizedCourseBasePath}/${slug}/`}
+
   class:list={[
     'group flex h-full flex-col rounded-2xl border p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg',
     featured ? 'border-brand-200 bg-brand-50/50' : 'border-ink-100 bg-white',

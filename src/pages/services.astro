@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
+
+const locale = getSiteLocale(Astro.url.pathname);
 const services = [
   {
     category: 'AEM',
@@ -109,7 +113,7 @@ const schema = [
           full migration — across AEM, EDS, RTCDP, AJO, and Adobe Target. Remote, project-based or ongoing.
         </p>
         <a
-          href="/contact/"
+          href={localizePath('/contact/', locale)}
           class="mt-8 inline-block rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
         >
           Discuss Your Project
@@ -151,7 +155,7 @@ const schema = [
         and are comfortable with both India-based and international time zones.
       </p>
       <a
-        href="/contact/"
+        href={localizePath('/contact/', locale)}
         class="mt-8 inline-block rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
       >
         Get in Touch

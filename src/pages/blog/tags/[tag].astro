@@ -6,6 +6,7 @@ import BlogPostCard from '../../../components/BlogPostCard.astro';
 import { getCollection } from 'astro:content';
 import { isPublished } from '../../../utils/posts';
 import { getTopicGuide, slugifyTag } from '../../../utils/tags';
+import { getSiteLocale, localizePath } from '../../../utils/siteLocales';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog')).filter((post) => isPublished(post.data.publishDate));
@@ -29,8 +30,10 @@ export async function getStaticPaths() {
 }
 
 const { label, posts } = Astro.props;
-const guide = getTopicGuide(Astro.params.tag!, label);
-const canonicalURL = new URL(`/blog/tags/${Astro.params.tag}/`, Astro.site).toString();
+const locale = getSiteLocale(Astro.url.pathname);
+const tag = Astro.params.tag!;
+const guide = getTopicGuide(tag, label);
+const canonicalURL = new URL(localizePath(`/blog/tags/${tag}/`, locale), Astro.site).toString();
 
 const schema = [
   {
@@ -45,7 +48,7 @@ const schema = [
         '@type': 'ListItem',
         position: index + 1,
         name: post.data.title,
-        url: new URL(`/blog/${post.data.slug}/`, Astro.site).toString(),
+        url: new URL(localizePath(`/blog/${post.data.slug}/`, locale), Astro.site).toString(),
       })),
     },
   },
@@ -69,7 +72,7 @@ const schema = [
   <Header />
   <main class="flex-1">
     <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <a href="/blog/" class="text-sm font-semibold text-brand-600 hover:underline">← All articles</a>
+      <a href={localizePath('/blog/', locale)} class="text-sm font-semibold text-brand-600 hover:underline">← All articles</a>
       <span class="mt-6 inline-block rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold text-brand-700">
         Topic Guide
       </span>

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { courseRegions } from '../utils/coursePricing';
+import { getSiteAlternates, getSiteLocale } from '../utils/siteLocales';
 
 interface Props {
   title: string;
@@ -32,9 +34,11 @@ const {
   modifiedDate,
   author,
   schema,
-  htmlLang = 'en',
-  ogLocale = 'en_US',
-  alternates = [],
+
+  htmlLang,
+  ogLocale,
+  alternates,
+
 } = Astro.props;
 
 const siteName = 'ExperienceCloudMentor';
@@ -46,6 +50,14 @@ const canonicalPath =
     : `${Astro.url.pathname}/`;
 const canonicalURL = new URL(canonicalPath, Astro.site);
 const ogImageURL = new URL(image ?? '/og-default.png', Astro.site);
+const locale = getSiteLocale(Astro.url.pathname);
+const currentRegion = courseRegions.find((region) => region.locale === locale);
+const resolvedHtmlLang = htmlLang ?? currentRegion?.hreflang ?? 'en';
+const resolvedOgLocale = ogLocale ?? (locale === 'en' ? 'en_US' : `en_${locale.slice(-2).toUpperCase()}`);
+const resolvedAlternates = alternates ?? getSiteAlternates(Astro.url.pathname).map((alternate) => ({
+  hreflang: alternate.hreflang,
+  href: new URL(alternate.pathname, Astro.site).toString(),
+}));
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -65,7 +77,9 @@ const allSchemas = [organizationSchema, ...extraSchemas];
 ---
 
 <!doctype html>
-<html lang={htmlLang}>
+
+<html lang={resolvedHtmlLang}>
+
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -78,7 +92,9 @@ const allSchemas = [organizationSchema, ...extraSchemas];
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
-    {alternates.map((alternate) => (
+
+    {resolvedAlternates.map((alternate) => (
+
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
     <meta name="theme-color" content="#234bda" />
@@ -90,7 +106,9 @@ const allSchemas = [organizationSchema, ...extraSchemas];
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:locale" content={ogLocale} />
+
+    <meta property="og:locale" content={resolvedOgLocale} />
+
     {type === 'article' && publishDate && (
       <meta property="article:published_time" content={publishDate.toISOString()} />
     )}
