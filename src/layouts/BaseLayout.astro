@@ -124,7 +124,7 @@ const allSchemas = [organizationSchema, ...extraSchemas];
     <meta name="twitter:image" content={ogImageURL} />
 
     {allSchemas.map((item) => (
-      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      <script type="application/ld+json" set:html={JSON.stringify(item, null, 2)} />
     ))}
   </head>
   <body class="flex min-h-screen flex-col bg-white antialiased">
