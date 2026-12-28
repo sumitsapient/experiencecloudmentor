@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import CourseDetailPage from '../../../components/CourseDetailPage.astro';
+
+export async function getStaticPaths() {
+  const regionalLocales = [
+    'en-in',
+    'en-us',
+    'en-gb',
+    'en-ca',
+    'en-au',
+    'en-sg',
+    'en-ae',
+    'en-nz',
+    'en-za',
+    'en-ie',
+    'en-hk',
+    'en-my',
+    'en-ph',
+    'en-ng',
+  ] as const;
+  const courses = await getCollection('courses');
+  return regionalLocales.flatMap((locale) =>
+    courses.map((course) => ({
+      params: { locale, slug: course.data.slug },
+      props: { locale, course },
+    })),
+  );
+}
+
+const { locale, course } = Astro.props;
+---
+
+<CourseDetailPage course={course} locale={locale} />

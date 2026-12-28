@@ -6,14 +6,27 @@ interface Props {
   category: string;
   level: string;
   duration: string;
+  price: string;
   featured?: boolean;
   instructor?: string;
+  courseBasePath?: string;
 }
-const { slug, title, tagline, category, level, duration, featured = false, instructor } = Astro.props;
+const {
+  slug,
+  title,
+  tagline,
+  category,
+  level,
+  duration,
+  price,
+  featured = false,
+  instructor,
+  courseBasePath = '/courses',
+} = Astro.props;
 ---
 
 <a
-  href={`/courses/${slug}/`}
+  href={`${courseBasePath}/${slug}/`}
   class:list={[
     'group flex h-full flex-col rounded-2xl border p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg',
     featured ? 'border-brand-200 bg-brand-50/50' : 'border-ink-100 bg-white',
@@ -33,6 +46,9 @@ const { slug, title, tagline, category, level, duration, featured = false, instr
     <span>{duration}</span>
   </div>
   {instructor && <p class="mt-2 text-xs font-medium text-ink-500">Trained by {instructor}</p>}
+  <p class="mt-4 border-t border-ink-100 pt-4 text-sm font-semibold text-ink-900">
+    {price} <span class="font-normal text-ink-500">per participant / 8-hour day</span>
+  </p>
   <span class="mt-auto inline-flex items-center pt-4 text-sm font-semibold text-brand-600">
     View curriculum
     <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

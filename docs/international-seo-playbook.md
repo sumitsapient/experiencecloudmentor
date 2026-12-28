@@ -23,7 +23,6 @@ Promote assets that provide standalone technical value:
 - AEP Edge Network routing diagram.
 - Adobe product comparison tables.
 - Certification study plans and checklists.
-- Anonymized implementation case studies once factual details are approved.
 
 Permit editorial reuse of original diagrams when the publisher links to the source article and credits ExperienceCloudMentor.
 
@@ -72,9 +71,22 @@ Review course and service pages quarterly to ensure they clearly state:
 - Response time and discovery process.
 - Engagement deliverables.
 - Payment and pricing information when approved for publication.
-- Testimonials or case studies only when attributable and permitted.
+- Testimonials only when attributable and permitted.
 
-Do not create country pages unless they contain genuinely distinct regional information. Avoid near-duplicate location pages.
+Course routes retain `/courses/` as the global default (`en`) and support English regional locales `en-IN`, `en-US`, `en-GB`, `en-CA`, `en-AU`, `en-SG`, `en-AE`, `en-NZ`, `en-ZA`, `en-IE`, `en-HK`, `en-MY`, `en-PH`, and `en-NG`. Each catalog and course detail page emits a self-canonical URL and reciprocal `hreflang` links for all supported locales plus `x-default`. These routes currently share English course content; do not treat them as translated pages.
+
+The published training rate is ₹45,000 per participant per 8-hour day. Regional equivalents are INR 45,000, USD 500, GBP 400, CAD 700, AUD 750, SGD 650, AED 1,800, NZD 900, ZAR 8,600, EUR 450, HKD 3,800, MYR 2,000, PHP 31,000, and NGN 676,300. Converted rates use [ExchangeRate-API reference rates](https://open.er-api.com/v6/latest/INR) dated 2026-12-28 and are rounded to the nearest 50. The full-course fee is confirmed against the agreed training hours and schedule; do not imply that the day rate is the total fee for every course.
+
+### Course localization workflow
+
+1. Use Search Console country/query data to prioritize a market; don't add every country by default.
+2. Before a non-English launch, prepare and review translated course titles, descriptions, curriculum, FAQs, calls to action, and legal/pricing language.
+3. Add the BCP 47 locale and verified market currency/rate to `astro.config.mjs` and `src/utils/coursePricing.ts`; add it to both regional course route generators.
+4. Ensure each translated equivalent has a self-canonical and reciprocal `hreflang` entry. Keep `x-default` on the global `/courses/` page.
+5. Run the production build and check generated catalogs/details, links, language metadata, canonicals, and alternates before publishing.
+6. Record the exchange-rate source/date and review localized content and prices periodically. Confirm all market-specific dates, taxes, and availability before publishing them.
+
+Do not create additional country pages unless they contain genuinely distinct regional information. Avoid near-duplicate location pages.
 
 ## Success measures
 

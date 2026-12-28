@@ -4,8 +4,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CourseCard from '../components/CourseCard.astro';
 import { getCollection } from 'astro:content';
+import { getCourseRate } from '../utils/coursePricing';
 
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const courseRate = getCourseRate('en');
 const coursesPerPage = 3;
 
 const credentials = [
@@ -104,6 +106,9 @@ const schema = {
         <div>
           <h2 class="text-2xl font-bold text-ink-900 sm:text-3xl">Our Courses</h2>
           <p class="mt-2 text-ink-500">Browse the most in-demand training tracks.</p>
+          <p class="mt-2 text-sm text-ink-600">
+            Training rate: {courseRate.amount} per participant per 8-hour day. Ask us for the full-course fee based on the agreed schedule.
+          </p>
         </div>
         <a href="/courses/" class="hidden text-sm font-semibold text-brand-600 hover:underline sm:block">
           View all courses →
@@ -120,6 +125,7 @@ const schema = {
                 category={course.data.category}
                 level={course.data.level}
                 duration={course.data.duration}
+                price={courseRate.amount}
                 featured={course.data.featured}
                 instructor={course.data.instructor}
               />
