@@ -1,34 +1,67 @@
 ---
 import SearchModal from './SearchModal.astro';
+
+import { courseRegions } from '../utils/coursePricing';
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
+
 import type { CourseLocale } from '../utils/coursePricing';
 
 interface Props {
   locale?: CourseLocale;
 }
 
-const { locale = 'en' } = Astro.props;
-const coursesHref = `${locale === 'en' ? '' : `/${locale}`}/courses/`;
+
+const { locale } = Astro.props;
+const currentLocale = locale ?? getSiteLocale(Astro.url.pathname);
+const currentRegion = courseRegions.find((region) => region.locale === currentLocale)!;
+
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
-  { href: coursesHref, label: 'Courses' },
+  { href: '/courses/', label: 'Courses' },
   { href: '/blog/', label: 'Blog' },
   { href: '/certifications/', label: 'Certifications' },
   { href: '/faq/', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
-];
+].map((item) => ({ ...item, href: localizePath(item.href, currentLocale) }));
 const currentPath = Astro.url.pathname;
+const regionLinks = courseRegions.map((region) => ({
+  ...region,
+  href: `${localizePath(currentPath, region.locale)}?region=${region.locale}`,
+}));
 ---
 
 <header class="sticky top-0 z-50 border-b border-ink-100 bg-white/90 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-    <a href="/" class="text-lg font-bold tracking-tight text-ink-900">
+    <a href={localizePath('/', currentLocale)} class="text-lg font-bold tracking-tight text-ink-900">
       Experience<span class="text-brand-600">CloudMentor</span>
     </a>
 
     <div class="flex items-center gap-2">
-      <SearchModal />
+      <details class="relative">
+        <summary class="cursor-pointer rounded-md px-2 py-2 text-sm font-medium text-ink-700 hover:text-brand-600">
+          {currentRegion.label}
+        </summary>
+        <ul class="absolute right-0 z-50 mt-2 max-h-80 w-56 overflow-y-auto rounded-xl border border-ink-100 bg-white p-2 shadow-lg">
+          {regionLinks.map((region) => (
+            <li>
+              <a
+                href={region.href}
+                aria-current={currentLocale === region.locale ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-3 py-2 text-sm hover:bg-brand-50 hover:text-brand-700',
+                  { 'bg-brand-50 font-semibold text-brand-700': currentLocale === region.locale },
+                ]}
+              >
+                {region.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <SearchModal locale={currentLocale} />
 
       <button
         id="nav-toggle"
@@ -57,7 +90,7 @@ const currentPath = Astro.url.pathname;
         ))}
         <li>
           <a
-            href="/contact/"
+            href={localizePath('/contact/', currentLocale)}
             class="whitespace-nowrap rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
           >
             Enroll Now
@@ -83,7 +116,7 @@ const currentPath = Astro.url.pathname;
     ))}
     <li class="pt-2">
       <a
-        href="/contact/"
+        href={localizePath('/contact/', currentLocale)}
         class="block rounded-full bg-brand-600 px-4 py-2 text-center text-sm font-semibold text-white"
       >
         Enroll Now

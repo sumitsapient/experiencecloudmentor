@@ -1,3 +1,14 @@
+---
+import type { CourseLocale } from '../utils/coursePricing';
+import { getSiteLocale } from '../utils/siteLocales';
+
+interface Props {
+  locale?: CourseLocale;
+}
+
+const { locale = getSiteLocale(Astro.url.pathname) } = Astro.props;
+---
+
 <button
   id="search-open"
   type="button"
@@ -9,7 +20,7 @@
   </svg>
 </button>
 
-<div id="search-overlay" class="fixed inset-0 z-[100] hidden bg-ink-900/50 px-4 pt-24 sm:pt-32">
+<div id="search-overlay" data-locale={locale} class="fixed inset-0 z-[100] hidden bg-ink-900/50 px-4 pt-24 sm:pt-32">
   <div class="mx-auto w-full max-w-lg rounded-2xl bg-white p-4 shadow-xl">
     <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -46,6 +57,7 @@
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const results = document.getElementById('search-results');
   const empty = document.getElementById('search-empty');
+  const locale = overlay?.dataset.locale ?? 'en';
 
   async function ensureIndex() {
     if (loaded) return;
@@ -61,7 +73,7 @@
     for (const item of items) {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = item.url;
+      a.href = locale === 'en' || !item.url.startsWith('/') ? item.url : `/${locale}${item.url}`;
       a.className = 'block rounded-lg px-3 py-2 hover:bg-ink-50';
       a.innerHTML = `
         <span class="block text-xs font-semibold uppercase tracking-wide text-brand-600">${item.type}</span>

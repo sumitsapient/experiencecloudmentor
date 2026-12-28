@@ -68,7 +68,7 @@ const schema = {
         <span class="font-medium">Region:</span>
         {regionLinks.map((region) => (
           <a
-            href={catalogURL(region.locale)}
+            href={`${catalogURL(region.locale)}?region=${region.locale}`}
             aria-current={locale === region.locale ? 'page' : undefined}
             class:list={[
               'rounded-full px-3 py-1 hover:bg-brand-50 hover:text-brand-700',

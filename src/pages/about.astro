@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getSiteLocale, localizePath } from '../utils/siteLocales';
 
+const locale = getSiteLocale(Astro.url.pathname);
 const highlights = [
   { label: 'Years of combined experience', value: '14+' },
   { label: 'Students trained', value: '20+' },
@@ -78,9 +80,9 @@ const trainers = [
 const schema = trainers.map((trainer) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': new URL(`/about/#${trainer.anchor}`, Astro.site).toString(),
+  '@id': new URL(localizePath(`/about/#${trainer.anchor}`, locale), Astro.site).toString(),
   name: trainer.name,
-  url: new URL(`/about/#${trainer.anchor}`, Astro.site).toString(),
+  url: new URL(localizePath(`/about/#${trainer.anchor}`, locale), Astro.site).toString(),
   jobTitle: trainer.title,
   description: trainer.shortBio,
   image: new URL(trainer.photo, Astro.site).toString(),
