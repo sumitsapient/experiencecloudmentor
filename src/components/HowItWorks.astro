@@ -1,0 +1,32 @@
+---
+interface Step {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  steps: Step[];
+}
+
+const { heading = 'How it works', subheading, steps } = Astro.props;
+---
+
+<div>
+  {heading && <h2 class="text-xl font-bold text-ink-900 sm:text-2xl">{heading}</h2>}
+  {subheading && <p class="mt-2 text-ink-600">{subheading}</p>}
+  <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((step, i) => (
+      <li class="flex flex-col gap-3">
+        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+          {i + 1}
+        </span>
+        <div>
+          <p class="text-sm font-bold text-ink-900">{step.title}</p>
+          <p class="mt-1 text-sm text-ink-600">{step.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

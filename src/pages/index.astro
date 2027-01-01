@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CourseCard from '../components/CourseCard.astro';
+import WaysToLearn from '../components/WaysToLearn.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import QuoteForm from '../components/QuoteForm.astro';
 import { getCollection } from 'astro:content';
 import { getCourseRate } from '../utils/coursePricing';
 
@@ -22,11 +25,60 @@ const credentials = [
   'Adobe Certified Expert – Adobe Target',
 ];
 
+// Real, verifiable numbers only — kept in sync with the stats shown on the About page.
+const trustStats = [
+  { value: '14+', label: 'Years of combined experience' },
+  { value: '20+', label: 'Students trained' },
+  { value: '9', label: 'Adobe certifications held' },
+  { value: '2', label: 'Adobe Certified trainers' },
+];
+
+const focusAreas = courses.map((course) => ({
+  category: course.data.category,
+  title: course.data.title,
+  slug: course.data.slug,
+}));
+
+const waysToLearnFormats = [
+  {
+    title: 'Live 1:1',
+    description: 'One-on-one sessions scheduled entirely around your calendar, with a trainer focused only on you.',
+    detail: 'Fastest pace · fully personalized',
+    badge: 'Most popular',
+  },
+  {
+    title: 'Live small-batch / cohort',
+    description: 'Small-group sessions for a handful of learners who want to train together on fixed dates.',
+    detail: 'Same curriculum, shared cost',
+  },
+  {
+    title: 'Onsite, for teams',
+    description: 'A trainer works with your team at your office, anywhere in the world, using your own use cases.',
+    detail: 'Best for 5+ people on one team · worldwide',
+  },
+];
+
+const howItWorksSteps = [
+  { title: 'Tell us your goal', description: 'Share the course, role, or project outcome you\u2019re aiming for.' },
+  { title: 'Get a tailored quote', description: 'We reply within a working day with a schedule and per-participant price.' },
+  { title: 'Lock in your dates', description: 'Confirm the format and dates that work across your time zone.' },
+  { title: 'Train & get certified', description: 'Hands-on sessions with the instructor, plus a completion certificate.' },
+];
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'ExperienceCloudMentor',
   url: Astro.site,
+  // Enables Google's sitelinks search box; /search/ is a real, working results page (not just the header modal).
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${new URL('/search/', Astro.site).toString()}?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 ---
 
@@ -104,6 +156,34 @@ const schema = {
       </div>
     </section>
 
+    <!-- Trust band -->
+    <section class="border-y border-ink-100 bg-white">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 sm:grid-cols-4 lg:px-8">
+        {trustStats.map((stat) => (
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-brand-600 sm:text-3xl">{stat.value}</p>
+            <p class="mt-1 text-xs font-medium text-ink-500">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Focus areas -->
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-ink-900 sm:text-2xl">Browse training by focus area</h2>
+      <p class="mt-2 text-ink-600">Jump straight to the Adobe Experience Cloud product you're working with.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {focusAreas.map((area) => (
+          <a
+            href={localizePath(`/courses/${area.slug}/`, locale)}
+            class="rounded-full border border-ink-200 px-5 py-2.5 text-sm font-semibold text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+          >
+            {area.category}
+          </a>
+        ))}
+      </div>
+    </section>
+
     <!-- Courses -->
     <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="flex items-end justify-between">
@@ -162,6 +242,28 @@ const schema = {
             </button>
           </div>
         )}
+      </div>
+    </section>
+
+    <!-- Ways to learn -->
+    <section class="border-t border-ink-100 bg-ink-50/60">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <WaysToLearn
+          subheading="Every format follows the same curriculum, taught by the same certified trainer — pick the one that fits your schedule."
+          formats={waysToLearnFormats}
+        />
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <HowItWorks subheading="No calendars of fixed public cohorts to browse — we schedule around you." steps={howItWorksSteps} />
+    </section>
+
+    <!-- Get a team quote -->
+    <section class="border-t border-ink-100 bg-ink-50/60">
+      <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <QuoteForm context="Homepage enquiry" />
       </div>
     </section>
   </main>
