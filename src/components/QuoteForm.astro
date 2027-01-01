@@ -1,0 +1,128 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  /** Pre-fills the hidden "course" field so we know which page generated the enquiry. */
+  context?: string;
+}
+
+const {
+  heading = 'Get a team quote',
+  subheading = 'Tell us the number of people, the format and rough dates — we reply with a tailored quote, usually within one working day.',
+  context = 'General enquiry',
+} = Astro.props;
+---
+
+<div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
+  <h2 class="text-xl font-bold text-ink-900 sm:text-2xl">{heading}</h2>
+  <p class="mt-2 text-ink-600">{subheading}</p>
+
+  <form
+    name="team-quote"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="mt-6 space-y-5"
+  >
+    <input type="hidden" name="form-name" value="team-quote" />
+    <input type="hidden" name="course" value={context} />
+    <p class="hidden">
+      <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+    </p>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="quote-name" class="block text-sm font-medium text-ink-700">Full name</label>
+        <input
+          type="text"
+          name="name"
+          id="quote-name"
+          required
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        />
+      </div>
+      <div>
+        <label for="quote-email" class="block text-sm font-medium text-ink-700">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="quote-email"
+          required
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="quote-company" class="block text-sm font-medium text-ink-700">Company (optional)</label>
+        <input
+          type="text"
+          name="company"
+          id="quote-company"
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        />
+      </div>
+      <div>
+        <label for="quote-country" class="block text-sm font-medium text-ink-700">Country or region</label>
+        <input
+          type="text"
+          name="country"
+          id="quote-country"
+          autocomplete="country-name"
+          required
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="quote-team-size" class="block text-sm font-medium text-ink-700">How many people?</label>
+        <select
+          name="team_size"
+          id="quote-team-size"
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        >
+          <option>Just me</option>
+          <option>2-5</option>
+          <option>6-10</option>
+          <option>11-20</option>
+          <option>20+</option>
+        </select>
+      </div>
+      <div>
+        <label for="quote-format" class="block text-sm font-medium text-ink-700">Preferred format</label>
+        <select
+          name="preferred_format"
+          id="quote-format"
+          class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+        >
+          <option>Live 1:1</option>
+          <option>Live small-batch / cohort</option>
+          <option>Onsite, at our location</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="quote-message" class="block text-sm font-medium text-ink-700">
+        Anything else? (dates, course, goals)
+      </label>
+      <textarea
+        name="message"
+        id="quote-message"
+        rows="4"
+        class="mt-2 block w-full rounded-lg border border-ink-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 sm:w-auto"
+    >
+      Request a quote
+    </button>
+  </form>
+</div>

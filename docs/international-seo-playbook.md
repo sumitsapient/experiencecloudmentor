@@ -73,9 +73,13 @@ Review course and service pages quarterly to ensure they clearly state:
 - Payment and pricing information when approved for publication.
 - Testimonials only when attributable and permitted.
 
-Course routes retain `/courses/` as the global default (`en`) and support English regional locales `en-IN`, `en-US`, `en-GB`, `en-CA`, `en-AU`, `en-SG`, `en-AE`, `en-NZ`, `en-ZA`, `en-IE`, `en-HK`, `en-MY`, `en-PH`, and `en-NG`. Each catalog and course detail page emits a self-canonical URL and reciprocal `hreflang` links for all supported locales plus `x-default`. These routes currently share English course content; do not treat them as translated pages.
+Course routes retain `/courses/` as the global default (`en`) and support English regional locales `en-IN`, `en-US`, `en-GB`, `en-CA`, `en-AU`, `en-SG`, `en-AE`, `en-NZ`, `en-ZA`, `en-IE`, `en-HK`, `en-MY`, `en-PH`, `en-NG`, `en-DE`, `en-JP`, `en-BR`, `en-FR`, `en-PL`, `en-ES`, `en-VN`, `en-PK`, `en-AR`, `en-NL`, `en-CH`, `en-BE`, `en-AT`, `en-IT`, `en-PT`, `en-SE`, `en-NO`, `en-DK`, `en-FI`, `en-CZ`, `en-HU`, `en-RO`, `en-GR`, `en-SA`, `en-QA`, `en-KW`, `en-IL`, `en-EG`, `en-KE`, `en-KR`, `en-TW`, `en-CN`, `en-ID`, `en-TH`, `en-BD`, `en-MX`, `en-CL`, and `en-CO`. Each catalog and course detail page emits a self-canonical URL and reciprocal `hreflang` links for all supported locales plus `x-default`. These routes currently share English course content; do not treat them as translated pages.
 
-The published training rate is ₹45,000 per participant per 8-hour day. Regional equivalents are INR 45,000, USD 500, GBP 400, CAD 700, AUD 750, SGD 650, AED 1,800, NZD 900, ZAR 8,600, EUR 450, HKD 3,800, MYR 2,000, PHP 31,000, and NGN 676,300. Converted rates use [ExchangeRate-API reference rates](https://open.er-api.com/v6/latest/INR) dated 2026-12-28 and are rounded to the nearest 50. The full-course fee is confirmed against the agreed training hours and schedule; do not imply that the day rate is the total fee for every course.
+The `en-DE`, `en-JP`, `en-BR`, `en-FR`, `en-PL`, `en-ES`, `en-VN`, `en-PK`, and `en-AR` locales were added 2027-01-01 based on real GSC impressions from those countries (not copied from a competitor's country list) — see the change log below.
+
+The published training rate is ₹45,000 per participant per 8-hour day. Regional equivalents are INR 45,000, USD 500, GBP 400, CAD 700, AUD 750, SGD 650, AED 1,800, NZD 900, ZAR 8,600, EUR 450, HKD 3,800, MYR 2,000, PHP 31,000, NGN 676,300, JPY 78,250, BRL 2,750, PLN 2,000, VND 12,497,850, PKR 132,700, ARS 782,850, CHF 400, SEK 5,100, NOK 4,800, DKK 3,400, CZK 11,150, HUF 165,400, RON 2,450, SAR 1,800, QAR 1,750, KWD 150, ILS 1,600, EGP 25,650, KES 62,550, KRW 639,150, TWD 15,950, CNY 3,200, IDR 8,898,500, THB 16,400, BDT 60,200, MXN 9,650, CLP 492,250, and COP 1,671,700 (France, Spain, Netherlands, Belgium, Austria, Italy, Portugal, Finland, and Greece also use EUR 450). Converted rates use [ExchangeRate-API reference rates](https://open.er-api.com/v6/latest/INR) dated 2027-01-01 and are rounded to the nearest 50. The full-course fee is confirmed against the agreed training hours and schedule; do not imply that the day rate is the total fee for every course.
+
+Onsite training is available worldwide: a trainer delivers the course at the client's location. Don't describe this as a local office or permanent classroom presence in any country.
 
 ### Course localization workflow
 
@@ -100,6 +104,14 @@ Track outcomes by country and page:
 - Mobile versus desktop position and conversion rate.
 
 ## Change log
+
+### 2027-01-01 (third pass) — Forward-looking locale expansion
+
+Added 29 more locales for major economies with no current Search Console demand, as a forward-looking bet rather than a demand-backed one: Netherlands, Switzerland, Belgium, Austria, Italy, Portugal, Sweden, Norway, Denmark, Finland, Czech Republic, Hungary, Romania, Greece, Saudi Arabia, Qatar, Kuwait, Israel, Egypt, Kenya, South Korea, Taiwan, China, Indonesia, Thailand, Bangladesh, Mexico, Chile, and Colombia. Each has a real currency conversion and reciprocal hreflang. Currency display forces the ISO code (not the native symbol) wherever the symbol is ambiguous (e.g. TWD/MXN/CLP/COP share "$" with USD; CNY shares "¥" with JPY) or would render in a non-Latin script/RTL mark inconsistent with the rest of the site (SAR, QAR, KWD, ILS, EGP, BDT). Deliberately excluded dozens of micro-markets from the same competitor's footprint (Aruba, Bermuda, Fiji, Grenada, etc.) with no plausible demand for this kind of training.
+
+### 2027-01-01 — Real-demand locale expansion
+
+Added 9 locales (`en-DE`, `en-JP`, `en-BR`, `en-FR`, `en-PL`, `en-ES`, `en-VN`, `en-PK`, `en-AR`) based on actual GSC impressions from those countries in the last-3-months export (Germany 448, Japan 443, France 309, Poland 265, Brazil 350, Spain 135, Vietnam 122, Pakistan 102, Argentina 101) — not copied from a competitor's country list. Each has a real currency conversion and reciprocal hreflang, following the existing course-localization workflow above.
 
 ### 2026-12-19 — GSC review (Sep 17 – Dec 17, 2026)
 
